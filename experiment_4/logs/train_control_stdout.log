@@ -1,0 +1,27 @@
+[train control] params=131584 streams=16 B=16 T=64 steps=2000 quantize_forward=False
+[train] step   100  loss 3.3679 nats/byte   16221 tok/s  elapsed   5.9s
+[train] step   200  loss 3.3346 nats/byte   26758 tok/s  elapsed  11.2s
+[train] step   300  loss 3.0789 nats/byte   20142 tok/s  elapsed  17.6s
+[train] step   400  loss 2.7903 nats/byte   13863 tok/s  elapsed  24.4s
+[train control] step   400  val[:2000] nll 2.7023 (fp32 forward)
+[train] step   500  loss 2.7516 nats/byte   13981 tok/s  elapsed  31.2s
+[train] step   600  loss 2.5420 nats/byte   16009 tok/s  elapsed  37.3s
+[train] step   700  loss 2.7055 nats/byte   18806 tok/s  elapsed  41.5s
+[train] step   800  loss 2.4201 nats/byte   12313 tok/s  elapsed  46.0s
+[train control] step   800  val[:2000] nll 2.3086 (fp32 forward)
+[train] step   900  loss 2.4701 nats/byte   14913 tok/s  elapsed  50.8s
+[train] step  1000  loss 2.4171 nats/byte   14035 tok/s  elapsed  55.2s
+[train] step  1100  loss 2.3660 nats/byte   37046 tok/s  elapsed  59.6s
+[train] step  1200  loss 2.3447 nats/byte   34502 tok/s  elapsed  64.3s
+[train control] step  1200  val[:2000] nll 2.1329 (fp32 forward)
+[train] step  1300  loss 2.3965 nats/byte   17795 tok/s  elapsed  69.2s
+[train] step  1400  loss 2.1684 nats/byte   16055 tok/s  elapsed  73.6s
+[train] step  1500  loss 2.1240 nats/byte   34198 tok/s  elapsed  78.1s
+[train] step  1600  loss 2.2263 nats/byte   16994 tok/s  elapsed  83.3s
+[train control] step  1600  val[:2000] nll 2.0196 (fp32 forward)
+[train] step  1700  loss 2.1683 nats/byte   32756 tok/s  elapsed  89.0s
+[train] step  1800  loss 2.0890 nats/byte   11430 tok/s  elapsed  94.6s
+[train] step  1900  loss 1.9590 nats/byte   23124 tok/s  elapsed 100.4s
+[train] step  2000  loss 1.9866 nats/byte   13834 tok/s  elapsed 106.4s
+[train control] step  2000  val[:2000] nll 1.9375 (fp32 forward)
+[train control] done: 106.6s wall, 19207 tok/s sustained, peak RSS 48.0 MiB

@@ -1,0 +1,18 @@
+{
+  "fwd_sparse_s_mean": 0.01367,
+  "fwd_dense_s_mean": 0.01634,
+  "speedup_mean": 1.2,
+  "speedup_reps": [
+    1.4,
+    1.1,
+    1.2,
+    1.2,
+    1.2
+  ],
+  "fwd_sparse_tok_s_mean": 18723.6,
+  "fwd_dense_tok_s_mean": 15671.1,
+  "gen_tok_per_s_n2000_batch1": 16479.9,
+  "gen_wall_s_n2000": 0.121,
+  "val_stream_recheck_nats": 2.4954,
+  "eval_phase_peak_rss_kb": 141092
+}

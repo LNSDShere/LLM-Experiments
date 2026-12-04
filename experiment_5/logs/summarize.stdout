@@ -1,0 +1,13 @@
+==============================================================================
+MEASURED (from logs)
+==============================================================================
+[control] steps=2500  train=479.2s  sec/step(all)=0.1917  sec/step(last500-ema)=0.1204  tok/s=5342  probe=5.5745  RSS=49.2MB
+[q025_scratch] steps=2500  train=423.1s  sec/step(all)=0.1692  sec/step(last500-ema)=0.1459  tok/s=6051  probe=3.6646  RSS=54.6MB
+[q025_scratch] frac_selected: mean=0.2361 first20%=0.2023 last20%=0.2457 median=0.2363  final_thr=2.8277957439422607
+==============================================================================
+ANALYTIC (op accounting at measured fractions; MACs=d+f elementwise)
+==============================================================================
+[q025_scratch] q_measured=0.2361
+  control per-token ops      : f+2f+u = 394,822
+  gated (spec ideal f+2qf+qu): 193,341  ratio=0.4897
+  gated (this impl, GRU reach): 332,047  ratio=0.8410

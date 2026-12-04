@@ -1,0 +1,6 @@
+prompt: 'cat c.c\n   #define cat(x, y) x ## y\n   #define xcat(x,y) cat(x,y'
+mode: greedy seed: 0
+n: 200
+tok_per_s: 20927.7
+---
+ the dot and ande the                                                                                                                                                                                   

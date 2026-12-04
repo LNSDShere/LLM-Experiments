@@ -1,0 +1,12 @@
+{
+  "steps": 2000,
+  "wall_sec": 106.62625002861023,
+  "control": true,
+  "tokens_seen": 2048000,
+  "train_tokens_per_sec_sustained": 19207.27775243409,
+  "peak_rss_kb": 49128,
+  "hardware": {
+    "nproc": 2,
+    "cpu": "Intel(R) Xeon(R) Processor"
+  }
+}

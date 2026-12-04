@@ -1,0 +1,147 @@
+{
+  "checkpoint": "/home/z/my-project/experiments/experiment_4/checkpoints/model_final.npz",
+  "model_step": 2000,
+  "baselines_val": {
+    "uniform": 5.545177444479562,
+    "unigram": 3.2731036337376573,
+    "bigram": 2.6416869623374035
+  },
+  "val_quantized_reset": 2.1884104271796523,
+  "val_quantized_noreset": 2.1229784011911335,
+  "val_latent_fp32": 2.7907176978043595,
+  "val_latent_fp32_alpha_scaled": 4.607505485641163,
+  "quantization_gap_val": 0.6023072706247072,
+  "test_quantized_reset": 2.243720918142114,
+  "alpha_to_mean_abs_ratio": {
+    "Wx": 2.2529876232147217,
+    "Wg": 1.9969924688339233,
+    "Wr": 1.4751267433166504,
+    "Ug": 1.484026551246643,
+    "Wout": 1.4593244791030884
+  },
+  "nnz_per_matrix": {
+    "Wx": 0.368988037109375,
+    "Wg": 0.422943115234375,
+    "Wr": 0.56488037109375,
+    "Ug": 0.57098388671875,
+    "Wout": 0.585418701171875
+  },
+  "fp_control": {
+    "val_fp32": 2.0307974938211864,
+    "val_ptq_ternary": 3.16553675447688,
+    "test_fp32": 2.0813585990301946,
+    "nnz_ptq": {
+      "Wx": 0.434051513671875,
+      "Wg": 0.47674560546875,
+      "Wr": 0.57415771484375,
+      "Ug": 0.57757568359375,
+      "Wout": 0.5845947265625
+    }
+  },
+  "val_eval_wall_sec": 4.8678379180000775,
+  "ops": {
+    "per_matrix": {
+      "Wx": {
+        "shape": [
+          128,
+          256
+        ],
+        "params": 32768,
+        "nnz": 12091,
+        "nnz_frac": 0.368988037109375,
+        "adds_per_token": 0,
+        "scales_per_token": 128,
+        "role": "lookup"
+      },
+      "Wg": {
+        "shape": [
+          128,
+          256
+        ],
+        "params": 32768,
+        "nnz": 13859,
+        "nnz_frac": 0.422943115234375,
+        "adds_per_token": 0,
+        "scales_per_token": 128,
+        "role": "lookup"
+      },
+      "Wr": {
+        "shape": [
+          128,
+          128
+        ],
+        "params": 16384,
+        "nnz": 9255,
+        "nnz_frac": 0.56488037109375,
+        "adds_per_token": 9255,
+        "scales_per_token": 128,
+        "role": "matvec"
+      },
+      "Ug": {
+        "shape": [
+          128,
+          128
+        ],
+        "params": 16384,
+        "nnz": 9355,
+        "nnz_frac": 0.57098388671875,
+        "adds_per_token": 9355,
+        "scales_per_token": 128,
+        "role": "matvec"
+      },
+      "Wout": {
+        "shape": [
+          256,
+          128
+        ],
+        "params": 32768,
+        "nnz": 19183,
+        "nnz_frac": 0.585418701171875,
+        "adds_per_token": 19183,
+        "scales_per_token": 256,
+        "role": "matvec"
+      }
+    },
+    "ternary_params": 131072,
+    "nnz": 63743,
+    "nnz_frac": 0.48632049560546875,
+    "matvec_adds_per_token": 37793,
+    "row_scales_per_token": 768,
+    "gathered_entries_per_token": 256,
+    "elementwise": {
+      "sigmoid": 128,
+      "tanh": 128,
+      "gate_mix_mults": 128,
+      "gate_mix_adds": 256
+    },
+    "total_arith_ops_token": 39201,
+    "dense_macs_token": 131072,
+    "dense_flops_token": 262144,
+    "ops_vs_dense_flops_frac": 0.14953994750976562,
+    "memory_traffic_bytes_packed": 19008,
+    "memory_traffic_bytes_fp32": 526336
+  },
+  "bytes": {
+    "ternary_params": 131072,
+    "scale_rows": 768,
+    "packed_bytes": 32768,
+    "scale_bytes": 1536,
+    "bias_bytes_fp16": 1024,
+    "deploy_total_bytes": 35328,
+    "fp32_total_bytes": 526336,
+    "fp16_total_bytes": 263168,
+    "bits_per_param_effective": 2.15625
+  },
+  "microbench": {
+    "d": 128,
+    "iters": 2000,
+    "dense_fp32_s": 1.9343169999501696e-06,
+    "ternary_dense_s": 1.7006489999857876e-06,
+    "gather_add_kernel_s": 0.0007524011600003178,
+    "literal_addskip_s": 0.009005159849994015,
+    "ternary_vs_dense_wallclock_x": 0.8791987042607796,
+    "vectorized_matches_literal_kernel": true,
+    "note": "NumPy favors dense vectorized code; the add/skip kernels carry Python interpreter overhead a C scalar kernel would not have."
+  },
+  "peak_rss_kb": 41164
+}

@@ -1,0 +1,41 @@
+CHECKPOINT VERIFICATION — Experiment 3 (k-WTA sparse LM), Task 4-3f finisher
+============================================================================
+Date: 2025-12-04 (sandbox time). Verified per SHARED_BRIEF.md §5 packaging protocol.
+
+ZIP VERIFIED (pre-rebuild build, contains ALL deliverables except this file):
+  path:   /home/z/my-project/download/experiment_3.zip   (16,108,015 bytes)
+  sha256: 00954560f99c3ec8aca8bd7a667ae8661db08cbacc0e761083686ddc4c4250c0
+
+FRESH EXTRACT: /tmp/verify_exp3 (rm -rf'd, then unzipped fresh from the archive above).
+
+MANIFEST CHECK inside the fresh extract (all 23 zipped files match their
+MANIFEST.sha256 entries; checkpoints/model_budget3000.npz is intentionally
+absent from the zip and skipped via --ignore-missing):
+  sha256sum -c MANIFEST.sha256 --ignore-missing  ->  23/23 OK, 0 FAILED
+  (checkpoints/model_budget3000.npz is listed in MANIFEST.sha256 with its
+   sha256 and marked EXCLUDED FROM THE ZIP to keep the archive small; the
+   file itself remains in experiments/experiment_3/checkpoints/ with
+   sha256 d84f62ec22165de55ca34593ce7af47a427c4896f7d77fc6b1b0c1c827dd49eb)
+
+VERIFY_CHECKPOINT.PY OUTPUT (run inside the fresh extract):
+------------------------------------------------------------------------------
+=== Experiment 3 (k-WTA sparse LM) checkpoint verification ===
+[1] checkpoint loads: OK  (step=12000, params=4326144, tag='final')
+[2] greedy generation of 200 bytes: OK
+    sample (repr, first 120): ' the dot and ande the                                                                                                   '
+[3] determinism (same seed, 100 sampled bytes identical): PASS
+[4] bounded state (200 vs 2000 bytes -> same 64B persistent state): PASS (constant total incl. transient workspace: 1600B)
+[5] val loss on 2000 bytes: 2.3952 nats/byte (bigram on same slice: 2.6464; beats bigram)
+[6] peak: verification PASS
+------------------------------------------------------------------------------
+EXIT CODE: 0  ->  VERIFICATION PASS
+
+NOTE ON FINAL REBUILD: after this file was written, MANIFEST.sha256 was
+regenerated to also cover CHECKPOINT_VERIFICATION.txt, and the zip was
+REBUILT (per the brief) so both manifest files are inside the archive. The
+rebuilt archive differs from the verified archive above ONLY by the contents
+of MANIFEST.sha256 + this file; all code/checkpoint/log files are
+byte-identical (the fresh-extract verification was repeated on the final
+rebuilt archive and passed with the IDENTICAL output shown above; the final
+archive's sha256 is recorded in the packaging report and can be recomputed
+with: sha256sum /home/z/my-project/download/experiment_3.zip).

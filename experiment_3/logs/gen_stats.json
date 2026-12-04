@@ -1,0 +1,8 @@
+{
+  "mode": "greedy",
+  "seed": 0,
+  "n": 200,
+  "gen_tok_per_s": 20927.7,
+  "gen_wall_s": 0.01,
+  "checkpoint": "checkpoints/model_final.npz"
+}

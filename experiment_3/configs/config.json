@@ -1,0 +1,33 @@
+{
+  "mechanism": "k-WTA top-k activation sparsity (K=32 of 256 per hidden layer) + activity-gated sparse Adam updates",
+  "window": 64,
+  "d1": 256,
+  "d2": 256,
+  "K1": 32,
+  "K2": 32,
+  "V": 256,
+  "seed": 1337,
+  "batch": 16,
+  "lr": 0.001,
+  "betas": [0.9, 0.999],
+  "eps": 1e-8,
+  "init_std_w1": 0.08,
+  "init_std_w2": 0.08,
+  "init_std_w3": 0.10,
+  "budget_checkpoint_step": 3000,
+  "steps": 12000,
+  "val_every": 500,
+  "val_subset_bytes": 4000,
+  "pad_byte": 32,
+  "eval_batch": 256,
+  "gen_prompt": "cat c.c\n   #define cat(x, y) x ## y\n   #define xcat(x,y) cat(x,y",
+  "gen_prompt_note": "in-domain prompt (a string from the TRAIN split, used only for the generation demo, never for eval). Greedy decoding of this windowed char-LM starts with locally plausible text and then degenerates into modal-byte loops (space runs) -- expected for greedy argmax without recurrence/sampling; out-of-domain prompts degenerate immediately. See logs/generated.txt.",
+  "gen_len": 200,
+  "adam_ops_per_entry": 7,
+  "dense_control": {
+    "steps": 1500,
+    "lr": 0.001,
+    "nonlinearity": "ReLU (dense width-matched control; same shapes, same optimizer, same batches)"
+  },
+  "notes": "steps=12000 was chosen after a 3000-step run: wall-clock was far below the 10-12 min cap, and the extended schedule improves learning on the 852KB train split. The step-3000 checkpoint (the ~3000-step budget in the task spec) is ALSO saved as checkpoints/model_budget3000.npz and its val loss is reported alongside the final one."
+}

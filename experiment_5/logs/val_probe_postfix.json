@@ -1,0 +1,13 @@
+{
+  "note": "re-probe with FIXED stream_nll scorer (next-byte target); supersedes val_probe_loss inside train_meta_*.json which was measured with the buggy self-prediction scorer",
+  "control": {
+    "probe_bytes": 8000,
+    "nll_count": 7999,
+    "val_probe_loss_postfix": 1.6539965025528265
+  },
+  "q025_scratch": {
+    "probe_bytes": 8000,
+    "nll_count": 7999,
+    "val_probe_loss_postfix": 2.8744440837895398
+  }
+}

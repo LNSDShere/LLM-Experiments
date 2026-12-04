@@ -1,0 +1,39 @@
+CHECKPOINT VERIFICATION — Experiment 4 (ternary weights {-1,0,+1})
+=================================================================
+
+Procedure (per shared brief §5):
+  1. zip -r /home/z/my-project/download/experiment_4.zip .        (experiment dir)
+  2. fresh extract to /tmp/verify_exp4 (rm -rf first)
+  3. python3 verify_checkpoint.py      (from the extracted copy)
+  4. MANIFEST.sha256 written, zip rebuilt with manifest + this file included.
+
+SHA-256 of the verification zip (pre-manifest build):
+  36a996195764906c73646326bbab63b0506df0bc365d27674b7f7944080ccb8c  /home/z/my-project/download/experiment_4.zip
+
+Fresh-extract verification output (/tmp/verify_exp4):
+--------------------------------------------------------------------
+[PASS] checkpoint exists /tmp/verify_exp4/checkpoints/model_final.npz
+[PASS] latent weights present d=128 V=256 step=2000
+[PASS] deploy blobs are valid ternary {-1,0,+1} nnz: Wx=0.37 Wg=0.42 Wr=0.56 Ug=0.57 Wout=0.59
+[PASS] generated 200 bytes 15136 bytes/s greedy
+    sample: conderes on the conte that on the conteres on the conteres on the conteres on th
+[PASS] val[:2000] nats/byte (deploy precision) 2.0797
+[PASS] beats unigram 3.2731
+[PASS] beats bigram 2.6417 (on 2000-byte slice; full val in RESULTS.md)
+[PASS] state is bounded 512 bytes, sequence-length independent
+------------------------------------------------------------
+deploy bytes=35328 (2.16 bits/param)  fp32=526336  cut x14.90
+VERIFY: PASS (8/8 checks passed)
+--------------------------------------------------------------------
+
+Unit tests in the extracted copy: python3 tests/test_core.py -> ALL TESTS PASSED
+(determinism, bounded state 128 vs 1024, save/load roundtrip 2.079676, hand-computed 3x3 TWN,
+ pack roundtrip, add/skip kernel == vectorized).
+
+Headline (full val, MEASURED): 2.1884 nats/byte (deploy 2-bit ternary, reset@blank-line)
+                               vs bigram 2.6417 -> learning demonstrated.
+                               no-reset variant: 2.1230; test split: 2.2437.
+
+Note: the zip was rebuilt after this file was written, so the zip containing this file has a
+different (final) SHA-256; the hash printed above identifies the exact artifact that produced
+the verification output above. Final zip hash is reported in the engineer report.

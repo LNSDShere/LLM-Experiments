@@ -1,0 +1,38 @@
+{
+  "steps": 1500,
+  "params": 4326144,
+  "nonlinearity": "ReLU (dense width-matched control; same shapes, same optimizer, same batches)",
+  "val_subset4000_final": 2.6442,
+  "val_full_nats_per_byte": 2.7191,
+  "val_subset_curve": [
+    [
+      250,
+      3.2588
+    ],
+    [
+      500,
+      3.1012
+    ],
+    [
+      750,
+      2.9668
+    ],
+    [
+      1000,
+      2.8295
+    ],
+    [
+      1250,
+      2.7342
+    ],
+    [
+      1500,
+      2.6442
+    ]
+  ],
+  "train_wall_s": 287.19,
+  "mean_step_s": 0.18541,
+  "sustained_tok_per_s": 86.3,
+  "frac_params_updated_per_step": 1.0,
+  "peak_rss_kb": 187808
+}

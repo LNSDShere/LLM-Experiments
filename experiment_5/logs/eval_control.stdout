@@ -1,0 +1,14 @@
+checkpoint: checkpoints/model_control.npz
+meta: {"mode": "control", "q_gate": 0.25, "d": 128, "seed": 1234, "steps": 2500, "seq_len": 64, "batch": 16, "lr": 0.001, "window": 4096, "final_threshold": NaN, "mean_frac_selected": 1.0, "train_seconds": 479.20671910300007, "train_sec_per_step": 0.19168268764120003, "train_tokens_per_sec": 5342.162156640707, "val_probe_loss": 5.57452751749754, "val_probe_bytes": 8000, "peak_rss_kb": 50396}
+params: 164480  weight bytes: 657920  state bytes: 512
+
+[val] 47338 bytes  26608 bytes/sec (streamed, batch 1)
+[val] MEASURED val/test loss: 1.7235 nats/byte  (2.4865 bits/byte)
+[val] baselines: uniform 5.5452  unigram 3.2731  bigram 2.6417
+[val] beats bigram: True
+
+[test] 47339 bytes  26550 bytes/sec (streamed, batch 1)
+[test] MEASURED val/test loss: 1.7530 nats/byte  (2.5291 bits/byte)
+[test] loss 1.7530 nats/byte
+
+wrote/updated logs/eval_results.json

@@ -1,0 +1,23 @@
+{
+  "experiment": 4,
+  "mechanism": "ternary weights {-1,0,+1} (TWN), multiply-free forward",
+  "seed": 0,
+  "d": 128,
+  "V": 256,
+  "delta_coef": 0.7,
+  "seq_len": 64,
+  "batch_size": 16,
+  "bptt": 64,
+  "num_streams": 16,
+  "lr": 0.001,
+  "adam_betas": [0.9, 0.999],
+  "adam_eps": 1e-8,
+  "grad_clip": 5.0,
+  "steps": 2000,
+  "log_every": 20,
+  "ckpt_every": 400,
+  "gen_bytes": 200,
+  "gen_prompt": "The ",
+  "data_root": "/home/z/my-project/data",
+  "notes": "Truncated BPTT=64 with recurrent state carried (detached) across chunks over 16 disjoint sequential streams. Forward quantizes latent fp32 -> ternary every step (train-at-deploy-precision), straight-through estimator. grad_clip=5.0 is a defensive addition documented in README.md. Threads pinned to 1 for determinism and fair sharing of the 2-core sandbox."
+}

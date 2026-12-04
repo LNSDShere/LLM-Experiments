@@ -1,0 +1,15 @@
+checkpoint: checkpoints/model_q025_scratch.npz
+meta: {"mode": "gated", "q_gate": 0.25, "d": 128, "seed": 1234, "steps": 2500, "seq_len": 64, "batch": 16, "lr": 0.001, "window": 4096, "final_threshold": 2.8277957439422607, "mean_frac_selected": 0.236091015625, "train_seconds": 423.0657334919997, "train_sec_per_step": 0.16922629339679987, "train_tokens_per_sec": 6051.069130249969, "val_probe_loss": 3.6645979932844637, "val_probe_bytes": 8000, "peak_rss_kb": 55896}
+params: 164480  weight bytes: 657920  state bytes: 512
+
+[val] 47338 bytes  27082 bytes/sec (streamed, batch 1)
+[val] MEASURED val/test loss: 2.8718 nats/byte  (4.1431 bits/byte)
+[val] baselines: uniform 5.5452  unigram 3.2731  bigram 2.6417
+[val] beats bigram: False
+[val] gate-transfer: fraction of held-out tokens above final training threshold (2.8278): 0.3462
+
+[test] 47339 bytes  27045 bytes/sec (streamed, batch 1)
+[test] MEASURED val/test loss: 2.8751 nats/byte  (4.1479 bits/byte)
+[test] loss 2.8751 nats/byte
+
+wrote/updated logs/eval_results.json
