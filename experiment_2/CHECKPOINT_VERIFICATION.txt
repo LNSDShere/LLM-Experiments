@@ -1,0 +1,31 @@
+=== CHECKPOINT VERIFICATION — experiment_2 (diagonal SSM byte LM) ===
+date: 2026-12-04T16:03:43Z
+
+zip: /home/z/my-project/download/experiment_2.zip
+zip SHA-256: 49532a6e03dcbf1b71d829feba7a94c5e2c90ee44c537efb986aa829f0631645
+
+fresh-extract verification: /tmp/verify_exp2 (unzipped copy, standalone run)
+
+--- python3 verify_checkpoint.py (output) ---
+[load] checkpoint checkpoints/model_final.npz loaded in 0.09s | params=181,120 weight_bytes=724,480
+[bounded-state] PASS: state = 1024 bytes for seq len 128 and 1024, finite
+[generate] 200 greedy bytes from prompt 'the ':
+the to stated to the command the command the command the command the command the command the command the command the command the command the command the command the command the command the command the com
+[val] loss on first 2000 val bytes: 1.5848 nats/byte  (uniform 5.5452 / unigram 3.2731 / bigram 2.6417)
+[val] eval throughput 6266 bytes/s (batch=1, pure NumPy)
+[verdict] PASS
+VERIFY_OK
+--- exit code: 0 ---
+
+verdict: checkpoint loads from a fresh extract, generates 200 bytes deterministically,
+state is sequence-length independent (1024 B), and val loss on 2000 bytes = 1.5848 nats/byte
+< bigram 2.6417 -> learning demonstrated. VERIFY_OK.
+
+SCOPE NOTE (honest bookkeeping): the zip SHA-256 above is of the exact zip bytes that were
+fresh-extracted to /tmp/verify_exp2 and verified (zip built with checkpoints+logs but before
+MANIFEST.sha256 / CHECKPOINT_VERIFICATION.txt were added). The DELIVERED zip additionally
+contains MANIFEST.sha256 and this file, so its own SHA-256 differs and cannot be stored
+inside itself. Verify the delivered artifact by:
+  sha256sum /home/z/my-project/download/experiment_2.zip      # compare vs final report
+  unzip -> sha256sum -c MANIFEST.sha256                       # pins every file, incl. this one
+  python3 verify_checkpoint.py                                # re-run verification

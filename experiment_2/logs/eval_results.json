@@ -1,0 +1,25 @@
+{
+  "baselines_main": {
+    "uniform": 5.545177444479562,
+    "unigram": 3.2731036337376573,
+    "bigram": 2.6416869623374035
+  },
+  "baselines_probe": {
+    "uniform": 5.545177444479562,
+    "unigram": 3.1205948999178057,
+    "bigram": 1.7173026984793622
+  },
+  "val_loss_main_final": 1.683579584858018,
+  "decay_stats_main": {
+    "a_min": 3.059022617435403e-07,
+    "a_max": 0.9999990463256836,
+    "a_mean": 0.4002842823588253
+  },
+  "val_loss_probe_zeroshot": 2.3532398548313735,
+  "val_loss_probe_trained": 0.17348295467450084,
+  "val_loss_main_probeckpts": 4.161884719705915,
+  "recall_line_nll_carried": 0.5556806536250722,
+  "recall_line_nll_reset": 0.5544127607444232,
+  "peak_rss_MB": 45.2734375,
+  "eval_bytes_per_sec_batch1": 23314.55194277004
+}

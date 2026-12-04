@@ -1,0 +1,18 @@
+{
+  "experiment": "experiment_2",
+  "mechanism": "diagonal state-space layer (S4D/LRU-style), input-dependent gated decay",
+  "seed": 1234,
+  "d": 128,
+  "d_mix": 128,
+  "n_layers": 2,
+  "gamma_init": 1.5,
+  "V": 256,
+  "seq_len": 64,
+  "bptt_truncation": 64,
+  "batch": 16,
+  "lr": 0.001,
+  "optimizer": "adam(b1=0.9,b2=0.999,eps=1e-8), global grad-norm clip 1.0",
+  "steps": 2000,
+  "probe_steps": 600,
+  "dtype": "float32"
+}

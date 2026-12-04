@@ -1,0 +1,60 @@
+params: 181,120  weight bytes: 724,480  state bytes: 1024
+=== MAIN training on corpus train split (852084 B) ===
+step     1  loss 5.5431 nats/byte  window tok/s    31706  elapsed    0.0s
+step    50  loss 3.3143 nats/byte  window tok/s    25454  elapsed    2.0s
+step   100  loss 3.2279 nats/byte  window tok/s    24547  elapsed    4.1s
+step   150  loss 3.1106 nats/byte  window tok/s    25475  elapsed    6.1s
+step   200  loss 2.9322 nats/byte  window tok/s    23061  elapsed    8.3s
+step   250  loss 2.5280 nats/byte  window tok/s    21754  elapsed   10.7s
+step   300  loss 2.6358 nats/byte  window tok/s    21089  elapsed   13.1s
+step   350  loss 2.6470 nats/byte  window tok/s    22193  elapsed   15.4s
+step   400  loss 2.4463 nats/byte  window tok/s    22218  elapsed   17.7s
+step   450  loss 2.5185 nats/byte  window tok/s    23048  elapsed   19.9s
+step   500  loss 2.4440 nats/byte  window tok/s    23326  elapsed   22.1s
+step   550  loss 2.3974 nats/byte  window tok/s    22666  elapsed   24.4s
+step   600  loss 2.4442 nats/byte  window tok/s    23163  elapsed   26.6s
+step   650  loss 2.2816 nats/byte  window tok/s    23072  elapsed   28.8s
+step   700  loss 2.1826 nats/byte  window tok/s    23092  elapsed   31.0s
+step   750  loss 2.1804 nats/byte  window tok/s    23871  elapsed   33.2s
+step   800  loss 2.3335 nats/byte  window tok/s    25189  elapsed   35.2s
+step   850  loss 2.0404 nats/byte  window tok/s    25544  elapsed   37.2s
+step   900  loss 2.1733 nats/byte  window tok/s    25418  elapsed   39.2s
+step   950  loss 2.0312 nats/byte  window tok/s    24924  elapsed   41.3s
+step  1000  loss 1.9867 nats/byte  window tok/s    24064  elapsed   43.4s
+step  1050  loss 1.9697 nats/byte  window tok/s    13901  elapsed   47.1s
+step  1100  loss 1.9565 nats/byte  window tok/s     9881  elapsed   52.3s
+step  1150  loss 2.0328 nats/byte  window tok/s    20296  elapsed   54.8s
+step  1200  loss 1.9564 nats/byte  window tok/s    25674  elapsed   56.8s
+step  1250  loss 1.9766 nats/byte  window tok/s    23221  elapsed   59.0s
+step  1300  loss 1.8547 nats/byte  window tok/s     8137  elapsed   65.3s
+step  1350  loss 2.0596 nats/byte  window tok/s    17976  elapsed   68.1s
+step  1400  loss 1.7876 nats/byte  window tok/s    24814  elapsed   70.2s
+step  1450  loss 1.8839 nats/byte  window tok/s    22142  elapsed   72.5s
+step  1500  loss 1.7888 nats/byte  window tok/s    23178  elapsed   74.7s
+step  1550  loss 1.9430 nats/byte  window tok/s    22407  elapsed   77.0s
+step  1600  loss 1.7424 nats/byte  window tok/s    25204  elapsed   79.0s
+step  1650  loss 1.8049 nats/byte  window tok/s    25059  elapsed   81.1s
+step  1700  loss 1.8371 nats/byte  window tok/s    25620  elapsed   83.1s
+step  1750  loss 1.7512 nats/byte  window tok/s    25275  elapsed   85.1s
+step  1800  loss 1.5804 nats/byte  window tok/s    25976  elapsed   87.1s
+step  1850  loss 2.0510 nats/byte  window tok/s    26278  elapsed   89.0s
+step  1900  loss 1.7545 nats/byte  window tok/s    24752  elapsed   91.1s
+step  1950  loss 1.8189 nats/byte  window tok/s    25650  elapsed   93.1s
+step  2000  loss 1.8090 nats/byte  window tok/s    25285  elapsed   95.1s
+main training done: 2,048,000 tokens in 95.1s -> 21531 tok/s sustained
+=== PROBE continuation training on probe train split (642918 B), 600 steps ===
+step  2001  loss 2.4262 nats/byte  window tok/s    17662  elapsed    0.1s
+step  2050  loss 0.6563 nats/byte  window tok/s    23585  elapsed    2.2s
+step  2100  loss 0.4999 nats/byte  window tok/s    22466  elapsed    4.5s
+step  2150  loss 0.3836 nats/byte  window tok/s    25470  elapsed    6.5s
+step  2200  loss 0.2164 nats/byte  window tok/s    24757  elapsed    8.5s
+step  2250  loss 0.2740 nats/byte  window tok/s    24854  elapsed   10.6s
+step  2300  loss 0.1857 nats/byte  window tok/s    24891  elapsed   12.7s
+step  2350  loss 0.1841 nats/byte  window tok/s    25305  elapsed   14.7s
+step  2400  loss 0.1943 nats/byte  window tok/s    24152  elapsed   16.8s
+step  2450  loss 0.2110 nats/byte  window tok/s    24771  elapsed   18.9s
+step  2500  loss 0.2661 nats/byte  window tok/s    19060  elapsed   21.6s
+step  2550  loss 0.1451 nats/byte  window tok/s    22694  elapsed   23.8s
+step  2600  loss 0.0895 nats/byte  window tok/s    22741  elapsed   26.1s
+probe training done: 614,400 tokens in 26.1s -> 23573 tok/s sustained
+peak RSS: 66.9 MB
