@@ -1,0 +1,28 @@
+{
+  "spec_version": "DFN-1 v1.0.1 (frozen)",
+  "protocol": "docs/EXPERIMENTAL_PROTOCOL_WU4.md (frozen 2026-12-04)",
+  "model": {
+    "dims": {"d_main": 64, "d_scaling": [32, 96], "state": "S (d x d) + h (d), float32"},
+    "init": {"embedding": "N(0, 0.02^2)", "matrices": "Glorot-uniform", "b_beta": -2.0, "b_lambda": 2.0, "seed_scheme": "default_rng(10000*seed + k), frozen draw order"},
+    "optimizer_main": {"name": "adam", "lr": 3e-3, "beta1": 0.9, "beta2": 0.95, "eps": 1e-8, "warmup": 100, "schedule": "cosine to 10%"},
+    "optimizer_alt": {"name": "sgd_cm", "momentum": 0.9},
+    "clip_global_norm": 1.0,
+    "precision": "float32",
+    "tbptt": {"stream_window": 64, "carry": "frozen-leaf", "episode_tasks": "fresh zero state per window"}
+  },
+  "data": {
+    "corpus": "data/tiny_shakespeare.txt (public domain)",
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "split_bytes": {"train": [0, 1107394], "test": [1107394, 1111394], "val": [1111394, 1115394]},
+    "vocab_char": 66,
+    "word_study_vocab": 4096
+  },
+  "budgets": {
+    "E1_markov": "500 updates = 1,024,000 stream tokens",
+    "E2a_copy64": "2000 updates (B=16 x 129)",
+    "E2b_delayed": "2000 updates (B=16)",
+    "E2c_assoc": "2000 updates (B=32 x 27)",
+    "E9a_lm_char": "8,000,000 tokens (3906 updates)",
+    "seeds_main": [1, 2, 3]
+  }
+}
