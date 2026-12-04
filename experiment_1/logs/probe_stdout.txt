@@ -1,0 +1,7 @@
+[probe-ft] fine-tuning on probe_longrange_train for 400 steps lr=0.0005 (continues from model_final.npz)
+[probe-ft] step    0/400 loss 2.6660 (0s)
+[probe-ft] step  100/400 loss 1.6884 (31s)
+[probe-ft] step  200/400 loss 1.2657 (96s)
+[probe-ft] step  300/400 loss 0.8679 (145s)
+[probe-ft] step  399/400 loss 0.7384 (190s)
+[probe-ft] saved /home/z/my-project/experiments/experiment_1/checkpoints/model_probe.npz; quick probe-val loss (16KB slice): 1.3475 (bigram full-probe 1.7173)

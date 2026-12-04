@@ -1,0 +1,4 @@
+val_nats_per_byte=2.423789
+val_reset_sep=2.419329
+baselines={"uniform": 5.545177444479562, "unigram": 3.2731036337376573, "bigram": 2.6416869623374035}
+eval_seconds=1.36

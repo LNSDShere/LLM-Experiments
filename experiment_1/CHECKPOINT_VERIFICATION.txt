@@ -1,0 +1,35 @@
+CHECKPOINT VERIFICATION — Experiment 1 (delta-rule fast-weight byte LM)
+=======================================================================
+Date: 2026-12-04 (finisher task 4-1f)
+
+Artifact verified: /home/z/my-project/download/experiment_1.zip
+sha256 (verification build): d593a1b3f4d821a9469084c9a94f1dacd38b994d61b311703bf1cf490f969265
+
+Procedure (brief section 5): the zip was built from this directory, then
+fresh-extracted into an empty /tmp/verify_exp1 and verify_checkpoint.py was
+run there (only Python 3.12 + NumPy 2.1.3 + the shared /home/z/my-project/data
+corpus). Full unedited output follows.
+
+------------------------------------------------------------------------
+$ unzip -q /home/z/my-project/download/experiment_1.zip -d /tmp/verify_exp1
+$ cd /tmp/verify_exp1 && python3 verify_checkpoint.py
+loaded checkpoint: /tmp/verify_exp1/checkpoints/model_final.npz
+  d=128 r=32 params=123265 weight_bytes=493060 state_bytes=16384 beta=0.5707
+generated 200 greedy bytes in 0.01s (34291 tok/s):
+```
+The document) to mantintttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+```
+val loss on first 2000 val bytes: 2.3326 nats/byte (bigram baseline 2.6417; uniform 5.5452) [0.1s]
+VERIFICATION PASSED
+------------------------------------------------------------------------
+
+Note on the submitted zip: after the run above, this CHECKPOINT_VERIFICATION.txt
+was written and MANIFEST.sha256 was regenerated to cover it, and the zip was
+rebuilt so both are inside. The rebuild adds ONLY these two text files; the
+checkpoint and all code are byte-identical (per-file hashes in MANIFEST.sha256,
+e.g. checkpoints/model_final.npz). To reproduce: unzip experiment_1.zip anywhere,
+run `python3 verify_checkpoint.py` (expects the shared corpus at
+/home/z/my-project/data), and compare against the output above.
+
+RESULT: VERIFICATION PASSED (checkpoint loads, generates 200 greedy bytes,
+val loss on 2000 bytes = 2.3326 < bigram 2.6417).

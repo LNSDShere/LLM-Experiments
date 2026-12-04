@@ -1,0 +1,20 @@
+{
+  "d": 128,
+  "r": 32,
+  "seed": 17,
+  "seq_len": 64,
+  "batch": 16,
+  "steps": 2000,
+  "lr": 1e-3,
+  "lr_final": 1e-4,
+  "clip_norm": 1.0,
+  "adam_b1": 0.9,
+  "adam_b2": 0.999,
+  "adam_eps": 1e-8,
+  "log_every": 25,
+  "eval_every": 250,
+  "eval_slice_bytes": 8192,
+  "probe_finetune_steps": 400,
+  "probe_lr": 5e-4,
+  "notes": "delta-rule fast-weight LM; beta=sigmoid(b_raw) init 0.5; linear lr decay 1e-3 -> 1e-4; truncated BPTT 64 steps with state carried across windows (detached); wrap-around resets state at stream-region boundaries"
+}

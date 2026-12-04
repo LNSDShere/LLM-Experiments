@@ -1,0 +1,41 @@
+== ANALYTIC ops/token at inference (d=128, r=32) ==
+  embed lookup E[byte]                   1 gather                          0 gather (0 MAC)
+  k proj  k=tanh(Wk x)                   d*r                            4096 MACs
+  v proj  v=tanh(Wv x)                   d*d                           16384 MACs
+  q proj  q=tanh(Wq x)                   d*r                            4096 MACs
+  delta rule: err = M k - v              d*r                            4096 MACs
+  delta rule: M -= beta*outer(err,k)     d*r mult + d*r add             8192 raw ops
+  retrieval y = M q                      d*r                            4096 MACs
+  hidden  h=tanh(W1[x;y])                2d*d                          32768 MACs
+  readout logits = W2 h                  d*256                         32768 MACs
+  tanh evals/token: 448 (k,v,q,h) + softmax(256 exp+add+div ~768 ops)
+  TOTAL inference: 106496 MAC-equivalent ops/token (ANALYTIC)
+
+== ANALYTIC mixer-level comparison vs softmax attention (same d, 1 head,
+   both EXCLUDE the shared h/readout; delta side includes its k/v/q projections) ==
+  context C=64: attention proj+scores+attend = 65536 MACs + ~320 softmax ops, KV cache 65536 B (grows with C)
+               delta proj+update+retrieval     = 40960 MACs, state M 16384 B (constant)
+               op cut 1.60x, state cut 4.0x
+  context C=1024: attention proj+scores+attend = 311296 MACs + ~5120 softmax ops, KV cache 1048576 B (grows with C)
+               delta proj+update+retrieval     = 40960 MACs, state M 16384 B (constant)
+               op cut 7.60x, state cut 64.0x
+  mixer-core only (no projections): delta 4*d*r = 16384 MACs (constant) vs attention 2*C*d = 16384 MACs at C=64 (equal at C=64 since C=4r here; attention grows linearly beyond)
+  with projections included, attention (3*d*d + 2*C*d) exceeds delta total (40960 MACs)
+  at EVERY C >= 0 because delta's low-rank k/q projections are already cheaper; mixer-core
+  parity is at C=4r=64, and the state advantage (KV cache grows, M fixed) holds from C>16
+
+== MEASURED: main val split (streamed, state carried, no resets) ==
+  checkpoint: /home/z/my-project/experiments/experiment_1/checkpoints/model_final.npz  (meta: {"steps": 2000, "tokens_seen": 2048000, "wall_s": 637.2154140472412, "beta": 0.5706976690522906, "train_tokens_per_sec": 3213.983771974743})
+  val nats/byte MEASURED: 2.4238   eval time 1.4s (34899 tok/s)
+  baselines (EP.baselines): uniform 5.5452  unigram 3.2731  bigram 2.6417
+  verdict: learning DEMONSTRATED (beats bigram)
+  inference tok/s batch-1 streaming MEASURED: 34899
+
+  [reference] same eval with state reset at b'\n\n' doc boundaries: 2.4193
+
+== MEASURED: long-range probe (checkpoints/model_probe.npz fine-tuned on probe train) ==
+  probe baselines: uniform 5.5452  unigram 3.1206  bigram 1.7173
+  probe val nats/byte MEASURED (fine-tuned): 1.5209  vs bigram 1.7173
+  RECALL-line bytes only (13534 bytes): model 2.6425 vs bigram 2.3372 nats/byte
+
+peak RSS during evaluation: 46.4 MB

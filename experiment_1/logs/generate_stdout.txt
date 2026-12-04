@@ -1,0 +1,7 @@
+[generate] checkpoint=/home/z/my-project/experiments/experiment_1/checkpoints/model_final.npz greedy batch=1
+[generate] prompt: 'The docum'
+[generate] output (200 bytes, 8985 tok/s MEASURED):
+```
+The document) to mantintttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+```
+[generate] state bytes before=after=16384 (constant, sequence-length independent)

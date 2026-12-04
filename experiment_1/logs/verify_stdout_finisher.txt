@@ -1,0 +1,8 @@
+loaded checkpoint: /home/z/my-project/experiments/experiment_1/checkpoints/model_final.npz
+  d=128 r=32 params=123265 weight_bytes=493060 state_bytes=16384 beta=0.5707
+generated 200 greedy bytes in 0.01s (35716 tok/s):
+```
+The document) to mantintttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+```
+val loss on first 2000 val bytes: 2.3326 nats/byte (bigram baseline 2.6417; uniform 5.5452) [0.1s]
+VERIFICATION PASSED

@@ -1,0 +1,7 @@
+model: d=128 r=32, ops/token 106496 MACs (ANALYTIC)
+PASS test_delta_rule_hand_computed (2x2 hand example matches model.step)
+PASS test_gradient_check (49 param entries, float64 central diff)
+PASS test_bounded_state (state = 16384 bytes for len 128/1024/4096)
+PASS test_determinism (100 greedy bytes identical across two runs)
+PASS test_roundtrip_val_loss (val loss 2.332605 == reloaded 2.332605 on 2000 bytes)
+ALL TESTS PASSED
