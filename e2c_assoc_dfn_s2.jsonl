@@ -1,0 +1,12 @@
+{"tag": "init", "step": 0, "tokens": 0, "wall_train_s": 0.0, "acc": 0.025, "scored": 200}
+{"tag": "periodic", "step": 200, "tokens": 6400, "wall_train_s": 11.071, "acc": 0.065, "scored": 200}
+{"tag": "periodic", "step": 400, "tokens": 12800, "wall_train_s": 21.733, "acc": 0.055, "scored": 200}
+{"tag": "periodic", "step": 600, "tokens": 19200, "wall_train_s": 32.692, "acc": 0.07, "scored": 200}
+{"tag": "periodic", "step": 800, "tokens": 25600, "wall_train_s": 43.477, "acc": 0.05, "scored": 200}
+{"tag": "periodic", "step": 1000, "tokens": 32000, "wall_train_s": 55.066, "acc": 0.065, "scored": 200}
+{"tag": "periodic", "step": 1200, "tokens": 38400, "wall_train_s": 66.661, "acc": 0.115, "scored": 200}
+{"tag": "periodic", "step": 1400, "tokens": 44800, "wall_train_s": 78.082, "acc": 0.045, "scored": 200}
+{"tag": "periodic", "step": 1600, "tokens": 51200, "wall_train_s": 89.599, "acc": 0.075, "scored": 200}
+{"tag": "periodic", "step": 1800, "tokens": 57600, "wall_train_s": 100.524, "acc": 0.065, "scored": 200}
+{"tag": "periodic", "step": 2000, "tokens": 64000, "wall_train_s": 111.431, "acc": 0.06, "scored": 200}
+{"tag": "final", "step": 2000, "tokens": 64000, "wall_train_s": 111.431, "acc": 0.06, "scored": 200}

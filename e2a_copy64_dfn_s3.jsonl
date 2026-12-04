@@ -1,0 +1,4 @@
+{"tag": "init", "step": 0, "tokens": 0, "wall_train_s": 0.0, "acc": 0.00703125, "scored": 2560, "acc_active": 0.105078125, "pvalid": 0.13830232620239258}
+{"tag": "periodic", "step": 200, "tokens": 409600, "wall_train_s": 124.783, "acc": 0.124609375, "scored": 2560, "acc_active": 0.124609375, "pvalid": 0.9996687173843384}
+{"tag": "periodic", "step": 400, "tokens": 819200, "wall_train_s": 252.682, "acc": 0.137890625, "scored": 2560, "acc_active": 0.137890625, "pvalid": 0.9999971389770508}
+{"tag": "final", "step": 489, "tokens": 1001472, "wall_train_s": 311.375, "acc": 0.125390625, "scored": 2560, "acc_active": 0.125390625, "pvalid": 0.9999996423721313}

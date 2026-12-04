@@ -1,0 +1,11 @@
+RUN  viii_lmword_full_dfn_s1  start 12:29:07
+DONE viii_lmword_full_dfn_s1  rc=0  12:47:11
+RUN  viii_lmword_sampled_dfn_s1  start 12:47:11
+DONE viii_lmword_sampled_dfn_s1  rc=1  12:47:13
+RUN  opt_lmchar_sgd_dfn_s1  start 12:47:13
+DONE opt_lmchar_sgd_dfn_s1  rc=0  13:00:23
+RUN  e10_lmchar_d32_dfn_s1  start 13:00:23
+DONE e10_lmchar_d32_dfn_s1  rc=0  13:05:50
+RUN  e10_lmchar_d96_dfn_s1  start 13:05:50
+DONE e10_lmchar_d96_dfn_s1  rc=0  13:45:39
+STREAM C COMPLETE

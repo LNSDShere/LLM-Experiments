@@ -1,0 +1,12 @@
+{"tag": "init", "step": 0, "tokens": 0, "wall_train_s": 0.0, "acc_delay8": 0.0, "acc_delay16": 0.0, "acc_delay32": 0.0, "acc_delay64": 0.06, "acc": 0.015, "acc_macro": 0.015}
+{"tag": "periodic", "step": 200, "tokens": 6400, "wall_train_s": 8.79, "acc_delay8": 0.0, "acc_delay16": 0.02, "acc_delay32": 0.02, "acc_delay64": 0.02, "acc": 0.015, "acc_macro": 0.015}
+{"tag": "periodic", "step": 400, "tokens": 12800, "wall_train_s": 17.392, "acc_delay8": 0.02, "acc_delay16": 0.0, "acc_delay32": 0.0, "acc_delay64": 0.0, "acc": 0.005, "acc_macro": 0.005}
+{"tag": "periodic", "step": 600, "tokens": 19200, "wall_train_s": 25.878, "acc_delay8": 0.02, "acc_delay16": 0.02, "acc_delay32": 0.02, "acc_delay64": 0.02, "acc": 0.02, "acc_macro": 0.02}
+{"tag": "periodic", "step": 800, "tokens": 25600, "wall_train_s": 34.402, "acc_delay8": 0.02, "acc_delay16": 0.0, "acc_delay32": 0.04, "acc_delay64": 0.02, "acc": 0.02, "acc_macro": 0.02}
+{"tag": "periodic", "step": 1000, "tokens": 32000, "wall_train_s": 43.004, "acc_delay8": 0.02, "acc_delay16": 0.02, "acc_delay32": 0.02, "acc_delay64": 0.0, "acc": 0.015, "acc_macro": 0.015}
+{"tag": "periodic", "step": 1200, "tokens": 38400, "wall_train_s": 51.928, "acc_delay8": 0.02, "acc_delay16": 0.0, "acc_delay32": 0.02, "acc_delay64": 0.0, "acc": 0.01, "acc_macro": 0.01}
+{"tag": "periodic", "step": 1400, "tokens": 44800, "wall_train_s": 60.698, "acc_delay8": 0.02, "acc_delay16": 0.02, "acc_delay32": 0.06, "acc_delay64": 0.1, "acc": 0.05, "acc_macro": 0.05}
+{"tag": "periodic", "step": 1600, "tokens": 51200, "wall_train_s": 69.264, "acc_delay8": 0.04, "acc_delay16": 0.02, "acc_delay32": 0.04, "acc_delay64": 0.04, "acc": 0.035, "acc_macro": 0.035}
+{"tag": "periodic", "step": 1800, "tokens": 57600, "wall_train_s": 77.988, "acc_delay8": 0.02, "acc_delay16": 0.02, "acc_delay32": 0.08, "acc_delay64": 0.04, "acc": 0.04, "acc_macro": 0.04}
+{"tag": "periodic", "step": 2000, "tokens": 64000, "wall_train_s": 86.51, "acc_delay8": 0.02, "acc_delay16": 0.02, "acc_delay32": 0.04, "acc_delay64": 0.04, "acc": 0.03, "acc_macro": 0.03}
+{"tag": "final", "step": 2000, "tokens": 64000, "wall_train_s": 86.51, "acc_delay8": 0.02, "acc_delay16": 0.02, "acc_delay32": 0.04, "acc_delay64": 0.04, "acc": 0.03, "acc_macro": 0.03}
