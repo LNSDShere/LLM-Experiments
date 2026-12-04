@@ -1,0 +1,55 @@
+{
+ "run": "delayed_gru_d64_s1",
+ "task": "delayed",
+ "arch": "gru",
+ "d": 64,
+ "seed": 1,
+ "V": 73,
+ "params": 29440,
+ "param_bytes": 117760,
+ "state_scalars": 64,
+ "optimizer": "adam",
+ "lr": 0.003,
+ "head": "full",
+ "tokens_trained": 1001664,
+ "updates": 423,
+ "tokens_per_update": 2368,
+ "train_wall_s": 6.866,
+ "train_tps": 145890.0,
+ "tokens_processed": 1001664,
+ "scored_tps": 145890.0,
+ "peak_rss_mb": 51.5,
+ "final_train_loss": 2.18590843827624,
+ "final_eval": {
+  "acc_delay8": 0.02,
+  "acc_delay16": 0.04,
+  "acc_delay32": 0.04,
+  "acc_delay64": 0.0,
+  "acc": 0.025,
+  "acc_macro": 0.025
+ },
+ "last_periodic_eval": {
+  "acc_delay8": 0.02,
+  "acc_delay16": 0.04,
+  "acc_delay32": 0.06,
+  "acc_delay64": 0.0,
+  "acc": 0.03,
+  "acc_macro": 0.03
+ },
+ "ops_totals_per_window": {
+  "mm_mac": 43633336320.0,
+  "rank1": 0.0,
+  "ew_add": 549991680.0,
+  "ew_mul": 514187520.0,
+  "div": 36301440.0,
+  "nl": 132276480.0,
+  "ctl": 497280.0
+ },
+ "ops_windows": 20,
+ "ops_tokens_scored": 47360,
+ "total_wall_s": 7.039,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.1.3"
+ }
+}

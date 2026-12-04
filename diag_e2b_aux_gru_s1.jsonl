@@ -1,0 +1,4 @@
+{"tag": "init", "step": 0, "tokens": 0, "wall_train_s": 0.0, "acc_delay8": 0.0, "acc_delay16": 0.0, "acc_delay32": 0.0, "acc_delay64": 0.06, "acc": 0.015, "acc_macro": 0.015}
+{"tag": "periodic", "step": 200, "tokens": 473600, "wall_train_s": 3.339, "acc_delay8": 0.02, "acc_delay16": 0.04, "acc_delay32": 0.04, "acc_delay64": 0.0, "acc": 0.025, "acc_macro": 0.025}
+{"tag": "periodic", "step": 400, "tokens": 947200, "wall_train_s": 6.506, "acc_delay8": 0.02, "acc_delay16": 0.04, "acc_delay32": 0.06, "acc_delay64": 0.0, "acc": 0.03, "acc_macro": 0.03}
+{"tag": "final", "step": 423, "tokens": 1001664, "wall_train_s": 6.866, "acc_delay8": 0.02, "acc_delay16": 0.04, "acc_delay32": 0.04, "acc_delay64": 0.0, "acc": 0.025, "acc_macro": 0.025}

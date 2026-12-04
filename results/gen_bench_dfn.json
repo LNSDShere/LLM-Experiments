@@ -1,0 +1,10 @@
+{
+ "arch": "dfn",
+ "d": 64,
+ "V": 66,
+ "n_tokens": 400,
+ "gen_wall_s": 0.049,
+ "gen_tokens_per_s": 8084.1,
+ "peak_rss_mb": 36.8,
+ "state_scalars": 4160
+}

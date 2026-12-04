@@ -1,0 +1,45 @@
+{
+ "run": "assoc_dfn_d64_s1",
+ "task": "assoc",
+ "arch": "dfn",
+ "d": 64,
+ "seed": 1,
+ "V": 34,
+ "params": 31042,
+ "param_bytes": 124168,
+ "state_scalars": 4160,
+ "optimizer": "adam",
+ "lr": 0.003,
+ "head": "full",
+ "tokens_trained": 64000,
+ "updates": 2000,
+ "tokens_per_update": 32,
+ "train_wall_s": 110.539,
+ "train_tps": 579.0,
+ "peak_rss_mb": 165.9,
+ "final_train_loss": 2.7365138022601605,
+ "final_eval": {
+  "acc": 0.085,
+  "scored": 200
+ },
+ "last_periodic_eval": {
+  "acc": 0.085,
+  "scored": 200
+ },
+ "ops_totals_per_window": {
+  "mm_mac": 21250252800.0,
+  "rank1": 3715891200.0,
+  "ew_add": 3148891200.0,
+  "ew_mul": 982322880.0,
+  "div": 29393280.0,
+  "nl": 29944320.0,
+  "ctl": 725760.0
+ },
+ "ops_windows": 20,
+ "ops_tokens_scored": 640,
+ "total_wall_s": 118.323,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.1.3"
+ }
+}

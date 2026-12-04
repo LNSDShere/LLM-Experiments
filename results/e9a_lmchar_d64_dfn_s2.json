@@ -1,0 +1,55 @@
+{
+ "run": "lm_char_dfn_d64_s2",
+ "task": "lm_char",
+ "arch": "dfn",
+ "d": 64,
+ "seed": 2,
+ "V": 66,
+ "params": 33090,
+ "param_bytes": 132360,
+ "state_scalars": 4160,
+ "optimizer": "adam",
+ "lr": 0.003,
+ "head": "full",
+ "tokens_trained": 8001536,
+ "updates": 3907,
+ "tokens_per_update": 2048,
+ "train_wall_s": 463.487,
+ "train_tps": 17263.8,
+ "tokens_processed": 8001536,
+ "scored_tps": 17263.8,
+ "peak_rss_mb": 130.7,
+ "final_train_loss": 1.7955076265335084,
+ "final_eval": {
+  "val_bpb": 2.76947042579207,
+  "val_acc": 0.4366597724922441,
+  "val_scored": 3868,
+  "test_bpb": 2.8432647914227767,
+  "test_acc": 0.42605997931747674,
+  "test_scored": 3868
+ },
+ "last_periodic_eval": {
+  "val_bpb": 2.782008240622934,
+  "val_acc": 0.42786970010341263,
+  "val_scored": 3868,
+  "test_bpb": 2.8547312614055236,
+  "test_acc": 0.41959669079627715,
+  "test_scored": 3868
+ },
+ "ops_totals_per_window": {
+  "mm_mac": 53013381120.0,
+  "rank1": 8808038400.0,
+  "ew_add": 7491563520.0,
+  "ew_mul": 2342645760.0,
+  "div": 83435520.0,
+  "nl": 85155840.0,
+  "ctl": 1720320.0
+ },
+ "ops_windows": 20,
+ "ops_tokens_scored": 40960,
+ "total_wall_s": 485.432,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.1.3"
+ }
+}

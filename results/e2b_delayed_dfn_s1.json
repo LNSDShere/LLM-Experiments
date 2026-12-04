@@ -1,0 +1,53 @@
+{
+ "run": "delayed_dfn_d64_s1",
+ "task": "delayed",
+ "arch": "dfn",
+ "d": 64,
+ "seed": 1,
+ "V": 73,
+ "params": 33538,
+ "param_bytes": 134152,
+ "state_scalars": 4160,
+ "optimizer": "adam",
+ "lr": 0.003,
+ "head": "full",
+ "tokens_trained": 64000,
+ "updates": 2000,
+ "tokens_per_update": 32,
+ "train_wall_s": 496.375,
+ "train_tps": 128.9,
+ "peak_rss_mb": 168.6,
+ "final_train_loss": 4.167220660373569,
+ "final_eval": {
+  "acc_delay8": 0.0,
+  "acc_delay16": 0.06,
+  "acc_delay32": 0.0,
+  "acc_delay64": 0.0,
+  "acc": 0.015,
+  "acc_macro": 0.015
+ },
+ "last_periodic_eval": {
+  "acc_delay8": 0.0,
+  "acc_delay16": 0.06,
+  "acc_delay32": 0.0,
+  "acc_delay64": 0.0,
+  "acc": 0.015,
+  "acc_macro": 0.015
+ },
+ "ops_totals_per_window": {
+  "mm_mac": 61965066240.0,
+  "rank1": 10184294400.0,
+  "ew_add": 8669082240.0,
+  "ew_mul": 2711674560.0,
+  "div": 99953280.0,
+  "nl": 101451840.0,
+  "ctl": 1989120.0
+ },
+ "ops_windows": 20,
+ "ops_tokens_scored": 640,
+ "total_wall_s": 504.594,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.1.3"
+ }
+}

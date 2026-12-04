@@ -1,0 +1,45 @@
+{
+ "run": "assoc_gru_d64_s3",
+ "task": "assoc",
+ "arch": "gru",
+ "d": 64,
+ "seed": 3,
+ "V": 34,
+ "params": 26944,
+ "param_bytes": 107776,
+ "state_scalars": 64,
+ "optimizer": "adam",
+ "lr": 0.003,
+ "head": "full",
+ "tokens_trained": 64000,
+ "updates": 2000,
+ "tokens_per_update": 32,
+ "train_wall_s": 33.577,
+ "train_tps": 1906.1,
+ "peak_rss_mb": 53.4,
+ "final_train_loss": 2.697631163112819,
+ "final_eval": {
+  "acc": 0.16,
+  "scored": 200
+ },
+ "last_periodic_eval": {
+  "acc": 0.16,
+  "scored": 200
+ },
+ "ops_totals_per_window": {
+  "mm_mac": 14561648640.0,
+  "rank1": 0.0,
+  "ew_add": 186520320.0,
+  "ew_mul": 180358080.0,
+  "div": 6168960.0,
+  "nl": 41012160.0,
+  "ctl": 181440.0
+ },
+ "ops_windows": 20,
+ "ops_tokens_scored": 640,
+ "total_wall_s": 38.41,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.1.3"
+ }
+}

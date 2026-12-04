@@ -1,0 +1,68 @@
+{
+ "registered": 12,
+ "executed": 12,
+ "passed": 12,
+ "failed": 0,
+ "details": {
+  "FD-1 dfn finite-difference (all 12 classes)": {
+   "value": 0.00045795361629160356,
+   "tol": 1.0,
+   "ok": true
+  },
+  "FD-2 gru finite-difference (all 9 classes)": {
+   "value": 0.0003558641837416042,
+   "tol": 1.0,
+   "ok": true
+  },
+  "CAU-1 dfn causality (max past diff == 0)": {
+   "value": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  "CAU-2 gru causality (max past diff == 0)": {
+   "value": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  "BST-1 dfn state shape constant over 25 carried windows, finite": {
+   "value": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  "BST-2 state-size declarations (dfn d^2+d, gru d)": {
+   "value": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  "OPC-1 dfn site==analytic (exact)": {
+   "value": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  "OPC-2 gru site==analytic (exact)": {
+   "value": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  "MEM-1 dfn activation storage measured==declared": {
+   "value": 0.0,
+   "tol": 8.0,
+   "ok": true
+  },
+  "DET-1 seed determinism (params byte-identical, different seed differs)": {
+   "value": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  "CKP-1 checkpoint round-trip (params, optimizer, rng, step)": {
+   "value": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  "OFF-1 generation runs with sockets blocked": {
+   "value": 0.0,
+   "tol": 0.0,
+   "ok": true
+  }
+ }
+}
