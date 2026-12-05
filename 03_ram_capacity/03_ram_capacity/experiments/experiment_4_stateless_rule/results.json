@@ -1,0 +1,39 @@
+{
+  "experiment": "experiment_4_stateless_rule",
+  "round": "03_ram_capacity",
+  "idea": "Stateless Optimizer Reformulation",
+  "persona": "P5_AXIOM",
+  "baseline": {
+    "metric": "bytes_per_param",
+    "value": 16.0832,
+    "measured": true
+  },
+  "prototype": {
+    "metric": "bytes_per_param",
+    "value": 6.5888,
+    "measured": true
+  },
+  "reduction_ratio": 2.441,
+  "fidelity": {
+    "metric": "loss_decreases_first_to_last_both_arms",
+    "value": 0,
+    "measured": true,
+    "threshold": 1,
+    "passed": false
+  },
+  "acceptance": {
+    "criterion": ">=4x measured bytes/param reduction with loss decreasing",
+    "passed": false
+  },
+  "extra": {
+    "final_loss_gap": 4.332081726611662
+  },
+  "not_measured": [
+    "multi-seed variance",
+    "peak RSS / allocator overhead",
+    "wall-clock throughput",
+    "downstream task accuracy"
+  ],
+  "evidence_level": "measured_tracemalloc_single_seed_single_config",
+  "honest_limitations": "single seed (7), one config after two debug iterations (eta kept 0.1; w0: N(0,1) -> 0.05*N(0,1) -> 0), 200 full-batch steps, no sweeps; KEY STRUCTURAL FINDING: the spec rule step=eta*sign(g)*max(|w|,eps) is anti-convergent on this d=5000>>n=2000 task - from zero init the prototype loss INCREASES 0.5->4.332, while from w0~N(0,1) it decreases 2348->4.332082: the same w0-independent attractor (identical to 7 digits across inits). With sign-only directions, the max(|w|,eps) magnitude weighting acts as a geometric random walk on noise-dominated (H-null-space) coordinates, inflating |w| until multiplicative diffusion balances row-space signal; convergence would require a magnitude-aware or eta-decayed step (spec deviation). sign(g) also comes from stochastic int8 grads (the fp32 error-feedback buffer repairs sub-quantum coords but alone costs 4 B/param); momentum is only a subsampled iterate-difference probe (256/5000 coords, kappa=0.5, refresh every 4 steps), not true momentum; metric counts persistent training buffers via tracemalloc init-delta (per-step temporaries only affect the logged peak); BYTE FINDING: fp16 weights (2 B/param) + fp32 EF (4 B/param) make the 3-4 B/param spec target arithmetically unreachable - measured 6.5888 B/param = 2.44x < 4x (a fp16-EF variant would be ~4.3 B/param = 3.7x, still <4x; only dropping EF entirely reaches >=4x)."
+}

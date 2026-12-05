@@ -1,0 +1,9 @@
+baseline_adam: init=80416 B peak=155676 B -> 16.0832 B/param
+prototype:     init=32944 B peak=79926 B -> 6.5888 B/param
+reduction_ratio=2.4410 (threshold >=4.0)
+adam    loss first=5.000001e-01 last=6.812711e-08 decreases=True
+signMAX loss first=5.000001e-01 last=4.332082e+00 decreases=False
+fidelity_pass=False final_loss_gap(signMAX-adam)=4.332082e+00
+acceptance_pass=False
+results.json written
+EXIT:0 ELAPSED_MS:2540

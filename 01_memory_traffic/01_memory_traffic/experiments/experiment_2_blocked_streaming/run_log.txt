@@ -1,0 +1,18 @@
+=== experiment_2_blocked_streaming | P1_IRONCACHE | round 01_memory_traffic ===
+P=8192 d=64 OUT=128 fp32(itemsize=4B) T=64 tokens per variant
+metric: parameter bytes (reads+writes)/token, per-element instrumented
+dense_per_token(B=1 ) blocks=64 param=  32768.0 B/tok act_DRAM= 768.0 B/tok max|diff|=0.0e+00 rel_err=0.0e+00 bit_exact=True (0.07s)
+blocked(B=1 ) blocks=64 param=  32768.0 B/tok act_DRAM= 768.0 B/tok max|diff|=0.0e+00 rel_err=0.0e+00 bit_exact=True (0.13s)
+blocked(B=4 ) blocks=16 param=   8192.0 B/tok act_DRAM= 768.0 B/tok max|diff|=0.0e+00 rel_err=0.0e+00 bit_exact=True (0.07s)
+blocked(B=16) blocks= 4 param=   2048.0 B/tok act_DRAM= 768.0 B/tok max|diff|=0.0e+00 rel_err=0.0e+00 bit_exact=True (0.06s)
+blocked(B=64) blocks= 1 param=    512.0 B/tok act_DRAM= 768.0 B/tok max|diff|=0.0e+00 rel_err=0.0e+00 bit_exact=True (0.06s)
+
+baseline dense_per_token: 32768 B/token | prototype blocked B=16: 2048 B/token | reduction ratio: 16.00x
+blocked B=4 : 8192 B/token
+blocked B=64: 512 B/token
+blocked B=1  (no-amortization case): 32768 B/token
+acceptance: >=10x byte reduction AND rel err <=5% -> bytes:True fidelity:True => PASS
+HONEST LIMITATION: requires the B tokens available together (chunked/prefill);
+token-by-token generation (B=1) measured at no amortization (32768 B/token, same as dense).
+total wall time: 0.44s
+results.json written

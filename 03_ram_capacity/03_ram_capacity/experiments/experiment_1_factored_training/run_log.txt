@@ -1,0 +1,14 @@
+[env] numpy 2.1.3 seed 3 task 2000x5000 r 220 eff_params 10000000 batch 64 steps 200 noise 0.1 probe_batch 256 probe_steps 120
+[main/factor] steps_run 101 first 1.0067 last 0.000009 strict True mono_frac 1.0 traj25 [1.006711, 0.026581, 0.001932, 0.000135, 9e-06]
+[main/dense ] steps_run 98 first 1.0159 last 0.000009 strict False mono_frac 0.7835 traj25 [1.015908, 0.006924, 0.001677, 0.000104]
+[mem] factor measured_delta 24641392 B nbytes_sum 24640000 -> 2.4641 B/eff-param
+[mem] dense  measured_delta 160000384 B nbytes_sum 160000000 -> 16.0000 B/eff-param
+[mem] reduction_ratio 6.493x (need >=4x; prototype target <=2.5 B/param)
+[probe] target_rank_measured 256 (> r 220) svd_eckart_young_floor_mse 0.001860
+[probe/factor] steps_run 120 traj25 [1.000318, 0.055857, 0.008331, 0.003768, 0.003224]
+[probe/dense ] steps_run 120 traj25 [1.010211, 0.460206, 0.036182, 0.002288, 9e-05]
+[probe] factor last25_mean 0.003205 plateau_rel 0.0261 dense last25_mean 0.000056 factor_over_floor 1.72x factor/dense 57.7x flattens_above_dense True
+[fidelity] strictly_decreasing_both_arms False
+[acceptance] >=4x measured bytes/param reduction with loss strictly decreasing -> False
+[time] total 34.9s
+[results] results.json written: baseline 16.0000 prototype 2.4641 ratio 6.493 fidelity False acceptance False

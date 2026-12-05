@@ -1,0 +1,5 @@
+baseline      : {'bytes_per_param': 16.000048, 'resident_bytes': 160000480, 'loss_first': 0.5114826023578644, 'loss_last': 0.22598967999219893}
+prototype100  : {'bytes_per_param': 0.0070656, 'roster_bytes': 70656, 'loss_first': 0.5114826023578644, 'loss_last': 0.36213397085666654, 'evictions': 2694, 'cap': 100}
+prototype25   : {'bytes_per_param': 0.0017008, 'roster_bytes': 17008, 'loss_first': 0.5379442900419236, 'loss_last': 0.48824464678764345, 'evictions': 3572, 'cap': 25}
+touch_fraction: 0.001879 reduction_ratio: 2264.499547101449 fidelity: True
+results.json written; elapsed_s: 26.0

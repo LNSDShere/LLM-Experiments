@@ -1,0 +1,42 @@
+{
+ "experiment": "experiment_2_lowrank_certified",
+ "round": "05_io_thin_waist",
+ "idea": "Low-Rank + Certified Tail",
+ "persona": "P2_LOWRANK",
+ "baseline": {
+  "metric": "macs_per_token",
+  "value": 4194304,
+  "measured": true
+ },
+ "prototype": {
+  "metric": "macs_per_token",
+  "value": 82944.0,
+  "measured": true
+ },
+ "reduction_ratio": 50.5679012345679,
+ "fidelity": {
+  "metric": "max_KL_nats_both_sets",
+  "value": 0.007893082851275122,
+  "measured": true,
+  "threshold": 0.05,
+  "passed": true
+ },
+ "acceptance": {
+  "criterion": ">=8x op reduction AND KL <= 0.05 on both sets",
+  "passed": true
+ },
+ "extra": {
+  "chosen_r": 4,
+  "chosen_M": 64,
+  "KL_random": 0.007893082851275122,
+  "KL_trained": 0.0026281858142040873,
+  "tail_bound_gap": 9.42830815563955
+ },
+ "not_measured": [
+  "wall-clock kernel latency (op counter is analytical MAC accounting)",
+  "real-corpus perplexity or real pretrained LM head spectrum",
+  "memory traffic of top-M row gather; full flat-spectrum sweep (one stress point)"
+ ],
+ "evidence_level": "synthetic-construction macrobenchmark: seeded op-counter MACs + distributional KL on 2x512 held-out synthetic states; certified bound verified (violations=0); no real corpus/model",
+ "honest_limitations": "Decaying geometric spectrum (gamma=0.6) is the load-bearing wall: KL and bound tightness scale ~ gamma^(2(r+1))*||h||^2/d; flat spectra break both (stress gamma=0.95, r=4: KL_random=0.3325 nats). Tail bound is Cauchy-Schwarz, loose when h aligns with tail directions. Prototype emits self-normalized point-estimate softmax; the certified Z bound is reported as the tail gap, not used as sampler normalizer (upper-bound Z with point numerators is not a distribution). Random-U W has near-uniform row norms (no outlier rows). Spec parenthetical 'r=4,M=64 ~= 8.3x' is an arithmetic slip: stated formula (D*r+V*r+M*D)/baseline = 82944/4194304 = 50.57x; strict count incl. tail corr + ||h|| = 99584 MACs -> 42.12x. Z_bound<Z_true violations: 0. mean||h||: A=15.99 B=8.08."
+}

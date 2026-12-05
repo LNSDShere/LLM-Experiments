@@ -1,0 +1,41 @@
+{
+  "experiment": "experiment_5_butterfly_matvec",
+  "round": "01_memory_traffic",
+  "idea": "Butterfly Trained Transform",
+  "persona": "P2_LOWRANK",
+  "baseline": {
+    "metric": "bytes_per_token",
+    "value": 32768,
+    "measured": true
+  },
+  "prototype": {
+    "metric": "bytes_per_token",
+    "value": 2048,
+    "measured": true
+  },
+  "reduction_ratio": 16.0,
+  "fidelity": {
+    "metric": "rel_err_vs_trained_dense",
+    "value": 0.001239,
+    "measured": true,
+    "threshold": 0.05,
+    "passed": true
+  },
+  "acceptance": {
+    "criterion": ">=10x byte reduction AND rel err <=5% vs trained dense reference",
+    "passed": true
+  },
+  "extra": {
+    "chosen_L": 4,
+    "structural_ceiling_random_target": 0.9872,
+    "butterfly_train_rel_err_in_task": 0.00010147
+  },
+  "not_measured": [
+    "wall-clock/hardware bandwidth (metric = instrumented byte-touches, not timed I/O)",
+    "training-time memory traffic (per-token inference metric only)",
+    "integration into nonlinear/attention layers",
+    "multi-seed variance (single seed 42)"
+  ],
+  "evidence_level": "measured_instrumented_single_seed: dense twin, butterfly and ceiling probe all trained in-run; per-element pure-python counting verified against numpy forwards",
+  "honest_limitations": "Trained-in-class fidelity: the task target is itself a product of L=4 butterfly stages, so the trained dense twin's solution lies in the butterfly class; on a random dense 64x64 target the butterfly plateaus at rel_err=0.99 (dof heuristic sqrt(1-512/4096)~0.935) while the dense twin fits the same target to 2.1e-02 -> applies only when trained dense weights are (near-)butterfly-structured. Headline metric counts parameter-element touches/token per the round's fixed dense baseline 8192x4B=32768B; activation I/O excluded (naively included: 66048 vs 5120 B = 12.9x, still >=10x). Plain GD, single seed, noise-free linear task."
+}

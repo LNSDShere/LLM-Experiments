@@ -1,0 +1,90 @@
+{
+ "experiment": "experiment_2_productkey_merge",
+ "round": "02_selection_problem",
+ "idea": "Product-Key Factorized Exact Top-k",
+ "persona": "P5_AXIOM",
+ "baseline": {
+  "metric": "ops_per_selection_at_1e6",
+  "value": 1000000.0,
+  "measured": true
+ },
+ "prototype": {
+  "metric": "ops_per_selection_at_1e6",
+  "value": 380523.6666666667,
+  "measured": true
+ },
+ "reduction_ratio": 2.6279574376013404,
+ "fidelity": {
+  "metric": "min_recall_over_N",
+  "value": 1.0,
+  "measured": true,
+  "threshold": 0.99,
+  "passed": true
+ },
+ "acceptance": {
+  "criterion": "slope < 1.1 AND recall >= 0.99 at every N",
+  "passed": true
+ },
+ "extra": {
+  "slope": 0.6389508017166537,
+  "ops_by_N": {
+   "1000": 4543.333333333333,
+   "10000": 15881.333333333334,
+   "100000": 66278.66666666667,
+   "1000000": 380523.6666666667
+  },
+  "recall_by_N": {
+   "1000": 1.0,
+   "10000": 1.0,
+   "100000": 1.0,
+   "1000000": 1.0
+  },
+  "recall_tolerant_by_N": {
+   "1000": 1.0,
+   "10000": 1.0,
+   "100000": 1.0,
+   "1000000": 1.0
+  },
+  "baseline_nominal_by_N": {
+   "1000": 1024,
+   "10000": 10000,
+   "100000": 100489,
+   "1000000": 1000000
+  },
+  "baseline_dense_fulldot_by_N": {
+   "1000": 131072,
+   "10000": 1280000,
+   "100000": 12862592,
+   "1000000": 128000000
+  },
+  "k_by_N": {
+   "1000": 10,
+   "10000": 100,
+   "100000": 1000,
+   "1000000": 10000
+  },
+  "P_by_N": {
+   "1000": 32,
+   "10000": 100,
+   "100000": 317,
+   "1000000": 1000
+  },
+  "unit_space": "P_a=P_b=ceil(sqrt(N)); dense unit space U=P*P (U=N exactly at N=1e6)",
+  "d": 64,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "sound_or_audited": "sound (monotone-matrix frontier invariant; ReLU nonneg sorted factor scores) AND audited (strict recall=1.0 vs numpy brute force at every N x seed)",
+  "op_counter_scope": "explicit counter mult/add/cmp(+wr)=1 each; subkey dots, ReLU, sort counted analytically at stated rates; heap cmps counted per comparison; brute-force audit excluded"
+ },
+ "not_measured": [
+  "wall-clock/cache behavior at scale",
+  "d-dependence of the O(sqrt(N)*d) subkey-dot overhead",
+  "signed-score variant (real product-key attention uses additive concat scores)",
+  "use inside a real network (whether unit scores factor as products)"
+ ],
+ "evidence_level": "prototype-measured on synthetic Gaussian/ReLU subkey scores; algorithm sound; recall audited vs brute force at every N and seed",
+ "honest_limitations": "requires unit scores to FACTOR as q_a[a]*q_b[b] (real nets may not); soundness needs NONNEG factor scores (ReLU) since signed products break matrix monotonicity; top-C_a x top-C_b rectangle containment is FALSE in general and is NOT used; baseline counted at round-nominal granularity (1 op/unit) while prototype counted at mult/add/cmp granularity - under fair full-dot counting baseline=U*(2d-1)+U (extra.baseline_dense_fulldot_by_N) making the reduction far larger; numpy dense primitives (matmul/argsort/argpartition) counted analytically, not per-instruction"
+}

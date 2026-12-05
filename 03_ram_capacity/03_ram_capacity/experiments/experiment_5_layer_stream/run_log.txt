@@ -1,0 +1,7 @@
+params 2000000 blocks 8 block_params 250000 rounds 25 block_updates 200
+losses_proto [9.9646, 9.8725, 9.7824, 9.6907, 9.5994, 9.5091, 9.4182, 9.3289, 9.2379, 9.1468, 9.0567, 8.9651, 8.8742, 8.7824, 8.6893, 8.5961, 8.5132, 8.4411, 8.3804, 8.3274, 8.2796, 8.236, 8.1971, 8.1612, 8.1277]
+losses_base  [9.9632, 9.8695, 9.778, 9.6855, 9.5931, 9.5014, 9.4099, 9.32, 9.2286, 9.1362, 9.0443, 8.9515, 8.8584, 8.7657, 8.6726, 8.5792, 8.4958, 8.4235, 8.3605, 8.3052, 8.2562, 8.2119, 8.1717, 8.1349, 8.1004]
+baseline_peak_bytes=48518436 baseline_B_per_param=24.259
+prototype_peak_bytes=7777513 prototype_B_per_param=3.889
+reduction_ratio=6.238 fidelity_pass=True acceptance_pass=True
+disk_bytes_touched=473846496 final_loss_gap=0.027312 wall_s=2.5

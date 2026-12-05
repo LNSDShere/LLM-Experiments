@@ -1,0 +1,86 @@
+=== SETUP (off-line): 4 random-head reference sets (A) + 1 toy-trained reference set (B) ===
+[toy-head] step 5/20 CE=9.842
+[toy-head] step 10/20 CE=9.778
+[toy-head] step 15/20 CE=9.997
+[toy-head] step 20/20 CE=9.834
+[ladder-cform] setB(toy) r=2: KL(tree||ref)=0.5888 KL(ref||tree)=0.9679
+[ladder-cform] setB(toy) r=4: KL(tree||ref)=0.5128 KL(ref||tree)=0.7715
+[ladder-cform] setB(toy) r=8: KL(tree||ref)=0.3950 KL(ref||tree)=0.5582
+[ladder-cform] setB(toy) r=16: KL(tree||ref)=0.2340 KL(ref||tree)=0.3446
+[ladder-cform] setB(toy) r=24: KL(tree||ref)=0.2340 KL(ref||tree)=0.3400
+[ladder-cform] setB(toy) r=28: KL(tree||ref)=0.2337 KL(ref||tree)=0.3366
+[ladder-cform] setA inst0 (max fwd/rev KL): r2:0.102 r4:0.067 r8:0.006 r16:0.006 r24:0.006 r28:0.006
+[ladder-cform] setA inst1 (max fwd/rev KL): r2:0.113 r4:0.077 r8:0.007 r16:0.007 r24:0.007 r28:0.007
+[ladder-cform] setA inst2 (max fwd/rev KL): r2:0.106 r4:0.076 r8:0.007 r16:0.007 r24:0.007 r28:0.007
+[ladder-cform] setA inst3 (max fwd/rev KL): r2:0.103 r4:0.069 r8:0.006 r16:0.006 r24:0.006 r28:0.006
+[ladder] closed-form pick: setA r=8, setB r=28 -> chosen_r=28 (c_g in R^(r+1): +1 bias dim/node)
+=== SGD training of (P, c_g) at chosen_r=28 on KL(ref||tree), per instance ===
+[final] inst0(A): KL(tree||ref)=0.0058 KL(ref||tree)=0.0062 sum_p=1.000000 | cform-init KL(max)=0.0062 sgd-trainKL=0.0057
+[final] inst1(A): KL(tree||ref)=0.0068 KL(ref||tree)=0.0073 sum_p=1.000000 | cform-init KL(max)=0.0073 sgd-trainKL=0.0057
+[final] inst2(A): KL(tree||ref)=0.0065 KL(ref||tree)=0.0070 sum_p=1.000000 | cform-init KL(max)=0.0070 sgd-trainKL=0.0049
+[final] inst3(A): KL(tree||ref)=0.0059 KL(ref||tree)=0.0063 sum_p=1.000000 | cform-init KL(max)=0.0063 sgd-trainKL=0.0055
+[final] inst4(B): KL(tree||ref)=0.2348 KL(ref||tree)=0.3365 sum_p=1.000000 | cform-init KL(max)=0.3366 sgd-trainKL=0.3373
+=== INFERENCE measurement (op counter; full-distribution path visits ALL 16383 nodes) ===
+[sanity] oracle-target tree KL = -8.24e-08 (must be ~0; validates forward+KL)
+[measured] baseline: macs=4194304/tok adds=4177920 softmax_exps=16384 | tree(r=28): macs=515041/tok adds=482247 exps=16383
+{
+ "experiment": "experiment_1_computed_tree_head",
+ "round": "05_io_thin_waist",
+ "idea": "Balanced Computed Tree Head",
+ "persona": "P2_LOWRANK",
+ "baseline": {
+  "metric": "macs_per_token",
+  "value": 4194304,
+  "measured": true
+ },
+ "prototype": {
+  "metric": "macs_per_token",
+  "value": 515041,
+  "measured": true
+ },
+ "reduction_ratio": 8.14,
+ "fidelity": {
+  "metric": "max_KL_nats_both_sets",
+  "value": 0.3365,
+  "measured": true,
+  "threshold": 0.05,
+  "passed": false
+ },
+ "acceptance": {
+  "criterion": ">=8x op reduction AND KL <= 0.05 nats on both sets",
+  "passed": false
+ },
+ "extra": {
+  "bytes_per_token_baseline": 16777216,
+  "bytes_per_token_prototype": 1929100,
+  "bytes_reduction_ratio": 8.7,
+  "KL_random": 0.0073,
+  "KL_trained": 0.3365,
+  "chosen_r": 28,
+  "KL_per_instance_max(fwd,rev)": [
+   0.0062,
+   0.0073,
+   0.007,
+   0.0063,
+   0.3365
+  ],
+  "KL_fwd_only": {
+   "random": 0.0068,
+   "trained": 0.2348
+  },
+  "tree_adds_per_token": 482247,
+  "tree_exps_per_token": 16383,
+  "baseline_softmax_exps_per_token": 16384,
+  "counting_note": "prototype macs = ALL multiplies (dot-product MACs + probability-propagation mults; conservative); baseline macs = V*d matmul MACs per spec; exps reported separately (tree 16383 vs baseline 16384)",
+  "design": "setA: h=A t, t~N(0,3^2 I_8), A orthonormal d x 8, head W~N(0,I/d) (a-priori locked); setB: toy tiny LM = frozen random 16-dim embeddings + tanh features, 20-step momentum-SGD linear head 256->16384; node params c_g in R^(r+1) (affine scores, +1 bias dim vs strict spec); 768 train / 256 held-out states per instance; init = closed-form per-node LS on target scores, then SGD on KL (best-snapshot)"
+ },
+ "not_measured": [
+  "top-k beam sampling path (O(k log V)) - not implemented; acceptance uses the full-distribution path",
+  "hardware wall-clock per token (op counter is the metric)",
+  "KL sensitivity to state-distribution scale/rank beyond the single a-priori operating point",
+  "real-LM hidden-state references beyond the toy model"
+ ],
+ "evidence_level": "measured_end_to_end_prototype (in-run SGD training, op-counter inference measurement, held-out KL on both reference families)",
+ "honest_limitations": "Affine-score tree class has an r-independent nonlinearity floor (raising r only adds linear capture of state variation up to the manifold rank); set-A state-manifold scale/rank chosen a priori; toy features frozen-random (only head trained); KL measures fit to the given references, not downstream LM quality; c_g carries +1 bias dim (reported)."
+}
+TOTAL wall clock: 36.5s

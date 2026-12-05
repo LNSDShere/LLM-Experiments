@@ -1,0 +1,6 @@
+N=    1000 k=    10 | baseline=1.2800e+05 proto=2.6456e+04 ratio=4.84x | opened=3 blocks/205 units | recall_min=1.0000 | wall=0.1 ms/selection
+N=   10000 k=   100 | baseline=1.2800e+06 proto=2.5590e+05 ratio=5.00x | opened=31 blocks/1984 units | recall_min=1.0000 | wall=0.7 ms/selection
+N=  100000 k=  1000 | baseline=1.2800e+07 proto=2.5408e+06 ratio=5.04x | opened=307 blocks/19648 units | recall_min=1.0000 | wall=8.3 ms/selection
+N= 1000000 k= 10000 | baseline=1.2800e+08 proto=2.5729e+07 ratio=4.97x | opened=3098 blocks/198259 units | recall_min=1.0000 | wall=112.0 ms/selection
+SLOPE=0.9961 MIN_RECALL=1.0000 RATIO@1e6=4.97x ACCEPTANCE_PASS=True
+total wall 2.3s

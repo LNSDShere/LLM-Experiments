@@ -1,0 +1,8 @@
+N=    1000 P=   32 U=    1024 k=    10 proto_ops=    4543.3 per_seed=[4547, 4537, 4546] recall_min=1.0000 recall_tol=1.0000 base_nominal=1024 base_dense_fulldot=131072
+N=   10000 P=  100 U=   10000 k=   100 proto_ops=   15881.3 per_seed=[15841, 15838, 15965] recall_min=1.0000 recall_tol=1.0000 base_nominal=10000 base_dense_fulldot=1280000
+N=  100000 P=  317 U=  100489 k=  1000 proto_ops=   66278.7 per_seed=[65714, 66479, 66643] recall_min=1.0000 recall_tol=1.0000 base_nominal=100489 base_dense_fulldot=12862592
+N= 1000000 P= 1000 U= 1000000 k= 10000 proto_ops=  380523.7 per_seed=[383108, 376740, 381723] recall_min=1.0000 recall_tol=1.0000 base_nominal=1000000 base_dense_fulldot=128000000
+op_breakdown_at_1e6(seed0): {'mult': 74390, 'add': 62000, 'cmp': 236328, 'wr': 10390}
+
+SLOPE=0.6390 MIN_RECALL=1.0000 OPS_RATIO@1e6=2.628 FAIR_RATIO=336.4 ACCEPTANCE=True
+results.json written

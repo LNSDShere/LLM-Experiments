@@ -1,0 +1,15 @@
+# PR2-5 drift-carry audit prototype: d=16 b=64 M=10 T=50 k=1%N step_bound=0.01 seed=20250617
+# distribution: Zipf(1) unit norms ||w_i||=1/i (rank order), directions uniform on S^15
+# drift: x_t = x_{t-1} + m_t*u_t, u_t uniform direction, m_t~U(0.0025,0.01) (smooth bounded step);
+# window drift D_t = cumulative ||dx|| since audit <= 0.1 << typical |cos| scale 0.25
+# threshold: theta = k-th largest certificate lb over 2k pool (fixes min-slot collapse)
+N=    1000 k=    10 blocks=    16 ops_per_selection=     190.0 (nonaudit=    100.0 audit_amortized=100.0) baseline_dense=1000 ratio=5.26x min_recall=1.0000 frontier_frac=0.0640 max_cert_viol=0.00e+00
+N=    3000 k=    30 blocks=    47 ops_per_selection=     511.5 (nonaudit=    235.0 audit_amortized=300.0) baseline_dense=3000 ratio=5.87x min_recall=1.0000 frontier_frac=0.0427 max_cert_viol=0.00e+00
+N=   10000 k=   100 blocks=   157 ops_per_selection=    1897.3 (nonaudit=    997.0 audit_amortized=1000.0) baseline_dense=10000 ratio=5.27x min_recall=1.0000 frontier_frac=0.0640 max_cert_viol=0.00e+00
+N=   30000 k=   300 blocks=   469 ops_per_selection=    5622.3 (nonaudit=   2913.6 audit_amortized=3000.0) baseline_dense=30000 ratio=5.34x min_recall=1.0000 frontier_frac=0.0615 max_cert_viol=0.00e+00
+N=  100000 k=  1000 blocks=  1563 ops_per_selection=   18223.0 (nonaudit=   9136.7 audit_amortized=10000.0) baseline_dense=100000 ratio=5.49x min_recall=1.0000 frontier_frac=0.0557 max_cert_viol=0.00e+00
+N=  300000 k=  3000 blocks=  4688 ops_per_selection=   56017.3 (nonaudit=  28908.1 audit_amortized=30000.0) baseline_dense=300000 ratio=5.36x min_recall=1.0000 frontier_frac=0.0607 max_cert_viol=0.00e+00
+N= 1000000 k= 10000 blocks= 15625 ops_per_selection=  184856.1 (nonaudit=  94284.6 audit_amortized=100000.0) baseline_dense=1000000 ratio=5.41x min_recall=1.0000 frontier_frac=0.0587 max_cert_viol=0.00e+00
+# slope=1.002  min_recall_all_N_all_T=1.0000  ops_ratio@1e6=5.41x  frontier_frac@1e6=0.0587
+# max certificate violation over all audits (all N): 0.00e+00  (tol 1e-09)
+# fidelity(PASS)  acceptance(PASS)  wall=4.3s

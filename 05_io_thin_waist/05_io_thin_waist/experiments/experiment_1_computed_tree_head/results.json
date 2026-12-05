@@ -1,0 +1,60 @@
+{
+ "experiment": "experiment_1_computed_tree_head",
+ "round": "05_io_thin_waist",
+ "idea": "Balanced Computed Tree Head",
+ "persona": "P2_LOWRANK",
+ "baseline": {
+  "metric": "macs_per_token",
+  "value": 4194304,
+  "measured": true
+ },
+ "prototype": {
+  "metric": "macs_per_token",
+  "value": 515041,
+  "measured": true
+ },
+ "reduction_ratio": 8.14,
+ "fidelity": {
+  "metric": "max_KL_nats_both_sets",
+  "value": 0.3365,
+  "measured": true,
+  "threshold": 0.05,
+  "passed": false
+ },
+ "acceptance": {
+  "criterion": ">=8x op reduction AND KL <= 0.05 nats on both sets",
+  "passed": false
+ },
+ "extra": {
+  "bytes_per_token_baseline": 16777216,
+  "bytes_per_token_prototype": 1929100,
+  "bytes_reduction_ratio": 8.7,
+  "KL_random": 0.0073,
+  "KL_trained": 0.3365,
+  "chosen_r": 28,
+  "KL_per_instance_max(fwd,rev)": [
+   0.0062,
+   0.0073,
+   0.007,
+   0.0063,
+   0.3365
+  ],
+  "KL_fwd_only": {
+   "random": 0.0068,
+   "trained": 0.2348
+  },
+  "tree_adds_per_token": 482247,
+  "tree_exps_per_token": 16383,
+  "baseline_softmax_exps_per_token": 16384,
+  "counting_note": "prototype macs = ALL multiplies (dot-product MACs + probability-propagation mults; conservative); baseline macs = V*d matmul MACs per spec; exps reported separately (tree 16383 vs baseline 16384)",
+  "design": "setA: h=A t, t~N(0,3^2 I_8), A orthonormal d x 8, head W~N(0,I/d) (a-priori locked); setB: toy tiny LM = frozen random 16-dim embeddings + tanh features, 20-step momentum-SGD linear head 256->16384; node params c_g in R^(r+1) (affine scores, +1 bias dim vs strict spec); 768 train / 256 held-out states per instance; init = closed-form per-node LS on target scores, then SGD on KL (best-snapshot)"
+ },
+ "not_measured": [
+  "top-k beam sampling path (O(k log V)) - not implemented; acceptance uses the full-distribution path",
+  "hardware wall-clock per token (op counter is the metric)",
+  "KL sensitivity to state-distribution scale/rank beyond the single a-priori operating point",
+  "real-LM hidden-state references beyond the toy model"
+ ],
+ "evidence_level": "measured_end_to_end_prototype (in-run SGD training, op-counter inference measurement, held-out KL on both reference families)",
+ "honest_limitations": "Affine-score tree class has an r-independent nonlinearity floor (raising r only adds linear capture of state variation up to the manifold rank); set-A state-manifold scale/rank chosen a priori; toy features frozen-random (only head trained); KL measures fit to the given references, not downstream LM quality; c_g carries +1 bias dim (reported)."
+}

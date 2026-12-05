@@ -1,0 +1,37 @@
+{
+ "experiment": "experiment_5_layer_stream",
+ "round": "03_ram_capacity",
+ "idea": "Layer-Phase Disk-Streamed Residency",
+ "persona": "P1_IRONCACHE",
+ "baseline": {
+  "metric": "resident_bytes_per_param",
+  "value": 24.259,
+  "measured": true
+ },
+ "prototype": {
+  "metric": "resident_bytes_per_param",
+  "value": 3.889,
+  "measured": true
+ },
+ "reduction_ratio": 6.238,
+ "fidelity": {
+  "metric": "loss_decreases_first_to_last_both_arms",
+  "value": 1,
+  "measured": true,
+  "threshold": 1,
+  "passed": true
+ },
+ "acceptance": {
+  "criterion": ">=4x measured resident bytes/param reduction with loss decreasing",
+  "passed": true
+ },
+ "extra": {
+  "disk_bytes_touched": 473846496,
+  "final_loss_gap": 0.027312
+ },
+ "not_measured": [
+  "10M-param extrapolation"
+ ],
+ "evidence_level": "measured_single_run_tracemalloc_peaks_both_arms",
+ "honest_limitations": "Disk I/O is the mechanism, not charged to RAM: 200 block-visits each read+write a 750012B int8 master record, plus streamed forwards/evals and fp16 data reads = 474 MB total traffic measured; on a DDR3-era 7200rpm HDD (~100MB/s) that adds ~4.7s wall time, near-zero on SSD. Quantize-back drift is real: int8 stochastic-rounded masters with per-block fp32 scales (plus within-sweep stale residual and initial int8 quantization of W0) give final_loss_gap=0.0273 vs the dense fp32 arm. Adam second moment v is additionally persisted int8 although the spec lists only int8 weights+first moments (+1 B/param on disk; RAM peak unchanged). Because per-block max-scaled int8 can round a small entry's v to exactly 0 while its m stays non-zero, dequantized v is floored at one quantum before the Adam update; without this floor the m_hat/sqrt(v_hat) ratio explodes (observed up to 7e5) and training diverges. Dataset/W0 generation is untraced setup; both arms load identical disk state inside traced regions. Measured baseline peak (24.3 B/param) exceeds the 16 B/param theoretical floor because it includes the grad buffer and one Adam scratch. tracemalloc tracing inflates wall time. 10M-param extrapolation not measured."
+}

@@ -1,0 +1,100 @@
+{
+  "experiment": "experiment_4_mass_threshold",
+  "round": "02_selection_problem",
+  "idea": "Global-Mass Threshold Descent",
+  "persona": "P2_LOWRANK",
+  "baseline": {
+    "metric": "ops_per_selection_at_1e6",
+    "value": 17010000.0,
+    "measured": true
+  },
+  "prototype": {
+    "metric": "ops_per_selection_at_1e6",
+    "value": 1710542.0,
+    "measured": true
+  },
+  "reduction_ratio": 9.94421651149168,
+  "fidelity": {
+    "metric": "min_recall_over_N",
+    "value": 1.0,
+    "measured": true,
+    "threshold": 0.99,
+    "passed": true
+  },
+  "acceptance": {
+    "criterion": "slope < 1.1 AND recall >= 0.99 at every N",
+    "passed": true
+  },
+  "extra": {
+    "slope": 0.9332277658402262,
+    "ops_by_N": {
+      "1000": 2510.0,
+      "2000": 4481.0,
+      "5000": 8749.0,
+      "10000": 21371.0,
+      "20000": 31784.0,
+      "50000": 94778.0,
+      "100000": 136629.0,
+      "200000": 378482.0,
+      "500000": 614894.0,
+      "1000000": 1710542.0
+    },
+    "recall_by_N": {
+      "1000": 1.0,
+      "2000": 1.0,
+      "5000": 1.0,
+      "10000": 1.0,
+      "20000": 1.0,
+      "50000": 1.0,
+      "100000": 1.0,
+      "200000": 1.0,
+      "500000": 1.0,
+      "1000000": 1.0
+    },
+    "dense_ops_by_N": {
+      "1000": 17010.0,
+      "2000": 34020.0,
+      "5000": 85050.0,
+      "10000": 170100.0,
+      "20000": 340200.0,
+      "50000": 850500.0,
+      "100000": 1701000.0,
+      "200000": 3402000.0,
+      "500000": 8505000.0,
+      "1000000": 17010000.0
+    },
+    "ablations_at_1e6": {
+      "spectral_bound_ratio": 3.1505857755775333,
+      "flat_norm_ratio": 0.8919756642190386,
+      "flat_norm_recall_min": 1.0,
+      "sorted_prefix_ratio": 10.626627417073573
+    },
+    "op_breakdown_at_1e6": {
+      "global_norm_d": 16,
+      "tau_init_markov": 1,
+      "round_bookkeep": 11,
+      "tau_scale": 11,
+      "block_scan": 110000,
+      "open_gather": 1601,
+      "exact_units": 79900,
+      "exact_dot_d": 1278400,
+      "cache_hit": 802,
+      "cert_partition": 149900,
+      "output_gather": 79900,
+      "output_write": 10000
+    },
+    "ops_counting_rules": "length-d dot = d ops; 1 block bound test = 1 op; k-th-largest partition = m ops; bookkeeping/tau = 1 op each; output write = k ops; identical rules for baseline (N*d + N + k).",
+    "distribution_assumption": "n_i = 1/rank_i, Zipf(1), heavy-norm units packed into leading blocks (mass-concentration case per spec); directions uniform on S^(d-1); x ~ N(0,I_d). Failure mode: flat norms make every U_j equal so pruning collapses to dense (measured above); randomly-shuffled block assignment of Zipf norms behaves the same way (not separately measured).",
+    "setup_ops_labeled": "per-N setup (excluded from metric, amortized): block max-row norms O(N), ||W||_F^2 O(N); once globally: row norms O(NMAX*d); spectral ablation SVD O((N/b) blocks x b*d^2).",
+    "spec_target_20x_at_1e6_met": false
+  },
+  "not_measured": [
+    "wall-clock latency, hardware cache/alloc effects",
+    "sensitivity to d (single d=16), b (single b=100), Zipf exponent (single s=1)",
+    "random (unsorted) block-assignment failure mode",
+    "multi-query batching amortization",
+    "real-system integration (embedding pipeline / ANN index co-design)"
+  ],
+  "evidence_level": "instrumented prototype on synthetic data: real algorithm executions with explicit algorithmic op counters; recall verified vs exact brute force at every (N, query); op counts are machine-independent algorithmic ops, not wall-clock.",
+  "honest_limitations": "Ratio@1e6 = 9.9x, BELOW the 20x spec target. Op decomposition at 1e6: exact dot 1,278,400 (79,900 units = 8.0% of N, 75% of ops) + block scans 110,000 (11 bisection rounds x N/b) + certificate partitions 149,900 + output gather 79,900. The 8% enumeration is forced by sound x-free block bounds: block j opens iff (max_i||W_i||)*||x|| > tau_final, and certification requires tau_final < s_(k), which over-covers by the alignment-tail factor (~7-8x k units for Zipf(1) norms + random directions at d=16). Setup-sorted prefix scans ablation -> 10.6x (scan overhead is minor). Spec-literal spectral bounds U_j = ||W_j||_2*||x|| are looser by random-direction sigma inflation (~sqrt(b/d)): measured 3.15x. Adversarial flat norms collapse pruning to dense: 0.89x with recall still 1.0 (certificate sound, prune power gone). Soundness finding: pure block-test bisection alone cannot certify recall (block tests bound candidate counts from above, never >= k); the exact-score certificate (k-th largest scored |s| > tau) closes this gap - it is equivalent to testing s_(k) > tau, so halving is a certified bracket bisection, and recall = 1.0 by construction (verified vs brute force at every N,query). Markov count bound M/tau^2 is ~5 orders of magnitude loose here (x-free) and only seeds tau_0. A observed-score anchor (tau <- 0.9*k-th scored) was tried and collapsed to exhaustive enumeration because the k-th score of a non-covering candidate set sits far below s_(k); pure halving is faster. Ops are algorithmic counts (not wall-clock); setup amortized + labeled, excluded from metric."
+}

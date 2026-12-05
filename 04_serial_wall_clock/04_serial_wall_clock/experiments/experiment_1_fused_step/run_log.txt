@@ -1,0 +1,15 @@
+numpy 2.1.3 | d=128 T=4000 | median of 5 runs (warmup 1) | BLAS threads=1
+run times ms baseline/prototype: [107.0, 106.9, 105.7, 106.4, 106.0] / [75.9, 76.0, 75.9, 76.0, 76.3]
+baseline :      37,581 tokens/s    26.6 us/token  29 numpy calls/token  101248 analytic ops/token
+prototype:      52,651 tokens/s    19.0 us/token  13 numpy calls/token  100992 analytic ops/token
+analytic ops: MACs identical (6d^2); bias-fold moves +6d MACs into gemv, drops 8d separate adds (-256 ops)
+floors (min-of-5): gemv 11.7 + elementwise 7.3 = 19.0 us/token
+reduction_ratio = 1.401x   acceptance >=5x tokens/sec: FAIL
+fidelity max|diff| final state = 1.943e-16 (threshold 1e-8) -> PASS; finite=True
+amdhahl ceiling estimate (baseline / (gemv+elementwise floors)) = 1.40x
+analytical estimate: years to train a 1e25-FLOP frontier run on a 5e9-FLOP/s Pentium
+  constant-factor cut 0.01: 633,761.8 years
+  constant-factor cut 0.0001: 6,337.6 years
+  constant-factor cut 1e-06: 63.4 years
+  constant-factor cut 1e-08: 0.6 years
+results.json written

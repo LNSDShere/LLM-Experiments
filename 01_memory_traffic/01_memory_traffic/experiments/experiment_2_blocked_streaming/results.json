@@ -1,0 +1,35 @@
+{
+  "experiment": "experiment_2_blocked_streaming",
+  "round": "01_memory_traffic",
+  "idea": "Blocked Token Streaming",
+  "persona": "P1_IRONCACHE",
+  "baseline": {
+    "metric": "bytes_per_token",
+    "value": 32768,
+    "measured": true
+  },
+  "prototype": {
+    "metric": "bytes_per_token",
+    "value": 2048,
+    "measured": true
+  },
+  "reduction_ratio": 16.0,
+  "fidelity": {
+    "metric": "rel_err_vs_dense",
+    "value": 0.0,
+    "measured": true,
+    "threshold": 0.05,
+    "passed": true
+  },
+  "acceptance": {
+    "criterion": ">=10x byte reduction AND rel err <=5%",
+    "passed": true
+  },
+  "not_measured": [
+    "real-hardware latency/throughput",
+    "GPU/accelerator memory-system profiling",
+    "silicon SRAM residency of activations"
+  ],
+  "evidence_level": "instrumented pure-python per-element traffic simulation + bit-exact numerical equivalence check (no hardware profiling)",
+  "honest_limitations": "requires chunked/prefill decoding; B=1 generation measured at no amortization"
+}

@@ -1,0 +1,41 @@
+{
+  "experiment": "experiment_3_allstate_int8",
+  "round": "03_ram_capacity",
+  "idea": "One-Stack Low-Bit Training State",
+  "persona": "P4_PACKRAT",
+  "baseline": {
+    "metric": "bytes_per_param",
+    "value": 16.0768,
+    "measured": true
+  },
+  "prototype": {
+    "metric": "bytes_per_param",
+    "value": 2.6936,
+    "measured": true
+  },
+  "reduction_ratio": 5.9685,
+  "fidelity": {
+    "metric": "loss_decreases_first_to_last_both_arms",
+    "value": 0,
+    "measured": true,
+    "threshold": 1,
+    "passed": false
+  },
+  "acceptance": {
+    "criterion": ">=4x measured bytes/param reduction with loss decreasing (first->last both arms)",
+    "passed": false
+  },
+  "extra": {
+    "up_steps_baseline": 8,
+    "up_steps_prototype": 81,
+    "final_loss_baseline": 6e-06,
+    "final_loss_prototype": 1052.719482
+  },
+  "not_measured": [
+    "100M-param extrapolation",
+    "multi-seed variance",
+    "dequant-tile wall-clock overhead"
+  ],
+  "evidence_level": "MECHANISM_TESTED",
+  "honest_limitations": "int8 + 4-bit-exponent v is coarse optimizer state; convergence rate and final loss can degrade; single seed; exponent-only v quantizes curvature to 16 doublings per block; grads exist transiently at int8 width with per-block-mean fp32 error feedback; updates clipped to 3*lr as a quantized-state safety rail; compute path stays fp32 (storage is the metric)."
+}

@@ -1,0 +1,43 @@
+sanity: counted pure-Python forwards match numpy forwards on 8 tokens: OK
+train MSE  dense twin=2.675605e-11  ternary STE=1.706159e-12
+baseline (dense fp32, counted):  32768.0 B/token over 128 tokens
+prototype (ternary 2-bit packed): 2816.0 B/token over 128 tokens
+reduction ratio: 11.6364x
+fidelity rel_err vs trained dense twin (||Yp-Yd||_F/||Yd||_F, 128 held-out): 0.000001
+per-token rel err  mean=0.000001  max=0.000003
+{
+  "experiment": "experiment_1_ternary_matvec",
+  "round": "01_memory_traffic",
+  "idea": "Ternary Packed Matvec",
+  "persona": "P4_PACKRAT",
+  "baseline": {
+    "metric": "bytes_per_token",
+    "value": 32768,
+    "measured": true
+  },
+  "prototype": {
+    "metric": "bytes_per_token",
+    "value": 2816,
+    "measured": true
+  },
+  "reduction_ratio": 11.636363636363637,
+  "fidelity": {
+    "metric": "rel_err_vs_trained_dense",
+    "value": 1.429163035027159e-06,
+    "measured": true,
+    "threshold": 0.05,
+    "passed": true
+  },
+  "acceptance": {
+    "criterion": ">=10x byte reduction AND rel err <=5% vs trained dense reference",
+    "passed": true
+  },
+  "not_measured": [
+    "fp32 latent weights L + Adam state (training-only; excluded from inference metric per spec)",
+    "y write-back stream (instrumented loop counts read stream only; incl. 512 B y writes: 3328 B/token => ratio 9.85x)",
+    "wall-clock latency / throughput / energy on real hardware",
+    "cache/TLB behavior of packed-code streaming"
+  ],
+  "evidence_level": "MEASURED_ADVANTAGE",
+  "honest_limitations": "Teacher task is ternary-structured (W* = per-row fp32 scales x ternary codes) so the trained dense twin's function lies inside the ternary hypothesis class; this is a mechanism test of packed matvec + STE training, NOT evidence that arbitrary dense nets compress to 2 bits at 5% error (generic Gaussian rows would show ~40% RMS function error). Metric counts the read stream per spec: dense baseline = parameter reads only (32768 B); prototype additionally counts 256 B activation reads; y writes excluded on both sides -- fully symmetric reads+writes accounting gives 33536 B vs 3328 B = 10.08x (still >=10x). Per-row scales are genuine inference reads and are counted; fp32 latents are training-only. Pure-Python counter models logical DRAM streams (activations counted once per token as cache-resident); no real-hardware timing/energy measured."
+}

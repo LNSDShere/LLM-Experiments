@@ -1,0 +1,12 @@
+[dense] steps=3000 lr=0.0015 train_mse=0.6425 (noise floor ~0.620) relF(M_dense, M0_designed)=0.0092
+[lowrank] rel_err_vs_trained_dense (global Frobenius, 256 held-out): {1: 0.70354, 2: 0.39797, 3: 0.02659, 6: 0.02142, 12: 0.01441}
+[lowrank] rel_err_vs_trained_dense (mean per-sample): {1: 0.70848, 2: 0.39044, 3: 0.0406, 6: 0.03296, 12: 0.0215}
+[ey] Eckart-Young floors: {1: 0.68415, 2: 0.41102, 3: 0.02598, 6: 0.01922, 12: 0.01093} | sigma_tail_energy(r=3)=0.000675
+[svd] M_dense top-8 singular values: [16.0, 11.998, 8.999, 0.247, 0.218, 0.196, 0.179, 0.159]
+[check] instrumented forward vs numpy max|dy|: lowrank=6.63e-07 dense=6.73e-07
+[bytes] dense=32768 B/tok (param touches, canonical) | lowrank=2072 B/tok (518 elems: params 384 + activations 134) | ratio=15.81x
+[bytes] convention checks: params-only ratio=21.33x | both incl. activations 33792/2072=16.31x
+[fidelity] chosen_r=3 rel_err_vs_trained_dense=0.02659 threshold=0.05 passed=True
+[acceptance] >=10x bytes (15.81x) AND rel_err<=5% (0.02659) -> passed=True
+[runtime] 9.4s
+results.json written

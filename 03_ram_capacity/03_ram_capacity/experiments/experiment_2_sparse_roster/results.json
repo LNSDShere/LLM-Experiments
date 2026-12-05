@@ -1,0 +1,59 @@
+{
+  "experiment": "experiment_2_sparse_roster",
+  "round": "03_ram_capacity",
+  "idea": "Roster-Gated Sparse State + Regenerable Base",
+  "persona": "P3_SYNAPSE",
+  "baseline": {
+    "metric": "bytes_per_param",
+    "value": 16.000048,
+    "measured": true
+  },
+  "prototype": {
+    "metric": "bytes_per_param",
+    "value": 0.0070656,
+    "measured": true
+  },
+  "reduction_ratio": 2264.499547101449,
+  "fidelity": {
+    "metric": "loss_decreases_first_to_last_both_arms",
+    "value": 1,
+    "measured": true,
+    "threshold": 1,
+    "passed": true
+  },
+  "acceptance": {
+    "criterion": ">=4x measured bytes/param reduction with loss decreasing",
+    "passed": true
+  },
+  "extra": {
+    "evictions": 2694,
+    "touch_fraction": 0.001879,
+    "cap_comparison": {
+      "cap100": {
+        "bytes_per_param": 0.0070656,
+        "roster_bytes": 70656,
+        "loss_first": 0.5114826023578644,
+        "loss_last": 0.36213397085666654,
+        "evictions": 2694,
+        "cap": 100
+      },
+      "cap25": {
+        "bytes_per_param": 0.0017008,
+        "roster_bytes": 17008,
+        "loss_first": 0.5379442900419236,
+        "loss_last": 0.48824464678764345,
+        "evictions": 3572,
+        "cap": 25
+      }
+    }
+  },
+  "not_measured": [
+    "wall-clock speed / serving latency",
+    "real-corpus quality (real tokenizer stream)",
+    "multi-seed variance (single seed, n=1)",
+    "write-back / residual-delta variants",
+    "baseline untouched-row contents (zeros, never read)"
+  ],
+  "evidence_level": "measured_end_to_end_toy_single_seed_tracemalloc",
+  "honest_limitations": "Evicted roster updates are permanently lost (no write-back to the regenerable base); valid only when touch fraction << 1 and hot rows dominate the stream; cold rows always predict the untrainable PRNG base (per-dim error floor 2/3); single seed n=1, toy scale, synthetic Zipf(1.2) stream; Adam bias correction uses the global step."
+}

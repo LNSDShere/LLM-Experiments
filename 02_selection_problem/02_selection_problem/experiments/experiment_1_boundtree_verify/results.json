@@ -1,0 +1,80 @@
+{
+  "experiment": "experiment_1_boundtree_verify",
+  "round": "02_selection_problem",
+  "idea": "Certified Block-Bound Prune + Exact Verify",
+  "persona": "P2_LOWRANK",
+  "baseline": {
+    "metric": "ops_per_selection_at_1e6",
+    "value": 128000000.0,
+    "measured": true
+  },
+  "prototype": {
+    "metric": "ops_per_selection_at_1e6",
+    "value": 25728707.6,
+    "measured": true
+  },
+  "reduction_ratio": 4.974987550482325,
+  "fidelity": {
+    "metric": "min_recall_over_N",
+    "value": 1.0,
+    "measured": true,
+    "threshold": 0.99,
+    "passed": true
+  },
+  "acceptance": {
+    "criterion": "slope < 1.1 AND recall >= 0.99 at every N",
+    "passed": true
+  },
+  "extra": {
+    "slope": 0.9960583927036327,
+    "ops_by_N": {
+      "1000": {
+        "baseline": 128000.0,
+        "prototype": 26456.0,
+        "ratio": 4.838221953432114,
+        "opened_blocks": 3.2,
+        "opened_units": 204.8,
+        "wall_s_per_selection": 8.885499992175027e-05
+      },
+      "10000": {
+        "baseline": 1280000.0,
+        "prototype": 255897.6,
+        "ratio": 5.002000800320128,
+        "opened_blocks": 31.0,
+        "opened_units": 1984.0,
+        "wall_s_per_selection": 0.0007002085999374685
+      },
+      "100000": {
+        "baseline": 12800000.0,
+        "prototype": 2540790.0,
+        "ratio": 5.037803202940817,
+        "opened_blocks": 307.0,
+        "opened_units": 19648.0,
+        "wall_s_per_selection": 0.008306231400001706
+      },
+      "1000000": {
+        "baseline": 128000000.0,
+        "prototype": 25728707.6,
+        "ratio": 4.974987550482325,
+        "opened_blocks": 3097.8,
+        "opened_units": 198259.2,
+        "wall_s_per_selection": 0.11199998620004407
+      }
+    },
+    "recall_by_N": {
+      "1000": 1.0,
+      "10000": 1.0,
+      "100000": 1.0,
+      "1000000": 1.0
+    }
+  },
+  "not_measured": [
+    "wall-clock scaling beyond N=1e6",
+    "setup/data-generation cost (amortized + labeled, excluded from per-selection ops)",
+    "hardware cache/memory-bandwidth effects and SIMD width",
+    "multi-query batch amortization of q-norm and heap",
+    "op counters are algorithm-granularity instrumentation on numpy execution, not hardware perf-counter events"
+  ],
+  "evidence_level": "measured_single_run_seeded: 1 seeded run (SEED=20240), 5 queries per N, block-open pattern executed and observed at runtime, ops counted at algorithm granularity (mult/add/cmp each=1), recall vs exact dense top-k at every N",
+  "honest_limitations": "Norm-only bounds: under uniform-norm adversarial data all B_j are equal, the bound can never beat an informed threshold, every block opens and the prune is erased (ratio -> 1). Under i.i.d. heavy-tail (Pareto/Zipf-sampled) norms the prune also mostly fails since P(block max > T) ~ 1-(1-1/T)^b with T ~ N/k >> b=64; the rank-law Zipf data (per spec) is what keeps opens ~ O(k). Measured opens ~ k/E[cos_+] (~20x k at D=64), not k: Cauchy-Schwarz ignores direction alignment. The win is a constant factor (~5x), slope ~1 by design (small-N constants push the log-log fit to ~0.97-1.0). float32 storage; exact scoring and bounds computed in float64. Setup (norms, bounds, sort) amortized over selections."
+}

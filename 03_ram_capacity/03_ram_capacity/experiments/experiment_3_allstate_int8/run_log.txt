@@ -1,0 +1,7 @@
+baseline bytes/param   : 16.0768
+prototype bytes/param  : 2.6936
+reduction ratio        : 5.9685x
+loss baseline  : 2.877167 -> 0.000006  strict=True up-steps=8
+loss prototype : 1.868957 -> 1052.719482  strict=False up-steps=81
+final-loss gap (proto - base): 1052.719477
+results.json written

@@ -1,0 +1,16 @@
+== experiment_3_rank1_order_slice | round 02_selection_problem | P1_IRONCACHE ==
+ASSUMPTION (load-bearing): score_i = s_i*(w.x); s_i>=0 fixed; c=w.x shared ->
+top-k by score == top-k by s_i == contiguous slice of ascending order array.
+N=    1000 k=    10 elapsed_s=  0.00 proto_ops/sel=    76.0 base_ops/sel=    2032.0 recall_assumed=1.0000 recall_perturbed=0.6350
+N=    3162 k=    32 elapsed_s=  0.00 proto_ops/sel=    84.0 base_ops/sel=    6356.0 recall_assumed=1.0000 recall_perturbed=0.7656
+N=   10000 k=   100 elapsed_s=  0.00 proto_ops/sel=    92.0 base_ops/sel=   20032.0 recall_assumed=1.0000 recall_perturbed=0.6530
+N=   31623 k=   316 elapsed_s=  0.01 proto_ops/sel=    96.0 base_ops/sel=   63278.0 recall_assumed=1.0000 recall_perturbed=0.6275
+N=  100000 k=  1000 elapsed_s=  0.05 proto_ops/sel=   102.0 base_ops/sel=  200032.0 recall_assumed=1.0000 recall_perturbed=0.6272
+N=  316228 k=  3162 elapsed_s=  0.20 proto_ops/sel=   109.8 base_ops/sel=  632488.0 recall_assumed=1.0000 recall_perturbed=0.5164
+N= 1000000 k= 10000 elapsed_s=  0.53 proto_ops/sel=   116.0 base_ops/sel= 2000032.0 recall_assumed=1.0000 recall_perturbed=0.6237
+slope_prototype=0.0592 slope_baseline=0.9982
+ops_at_1e6 baseline=2000032.0 prototype=116.0 reduction_ratio=17241.7
+min_recall_assumed=1.0000 min_recall_perturbed=0.5164
+total_elapsed_s=0.80
+ACCEPTANCE slope<1.1 AND min_recall_assumed>=0.99: PASS
+RESULTS_JSON:{"experiment": "experiment_3_rank1_order_slice", "round": "02_selection_problem", "idea": "Rank-1 Monotone Order Slice", "persona": "P1_IRONCACHE", "baseline": {"metric": "ops_per_selection_at_1e6", "value": 2000032.0, "measured": true}, "prototype": {"metric": "ops_per_selection_at_1e6", "value": 116.0, "measured": true}, "reduction_ratio": 17241.655172413793, "fidelity": {"metric": "min_recall_over_N_assumed_model", "value": 1.0, "measured": true, "threshold": 0.99, "passed": true}, "acceptance": {"criterion": "slope < 1.1 AND recall >= 0.99 at every N (assumed model)", "passed": true}, "extra": {"slope": 0.059170492273959985, "recall_by_N": {"1000": 1.0, "3162": 1.0, "10000": 1.0, "31623": 1.0, "100000": 1.0, "316228": 1.0, "1000000": 1.0}, "recall_by_N_perturbed": {"1000": 0.635, "3162": 0.765625, "10000": 0.653, "31623": 0.6275316455696203, "100000": 0.62725, "316228": 0.5163504111321948, "1000000": 0.623745}}, "not_measured": ["emit materialization (k id copies; charged downstream, symmetric)", "multi-seed variance (single seed)", "cache/memory traffic effects", "one-time order-array build cost (amortized)", "production integration"], "evidence_level": "prototype-numeric: explicit op counters on executed code; numpy brute-force ground truth; single seed; assumed-model recall is by-construction and empirically verified on the structured distribution", "honest_limitations": "valid ONLY under exact rank-1 monotone score structure; degrades under violation (measured)."}

@@ -1,0 +1,16 @@
+GRU-style cell d=128, T=4000 sequential steps, 3 runs, BLAS pinned to 1 thread
+ops/token (identical for BOTH variants): 198528 [input side 98304 (49.5%) | recurrence 98304 | elementwise 1920]
+baseline :      37465.9 tokens/sec  (median    106.8 ms, serial fraction 1.000)
+prototype:      45463.5 tokens/sec  (median     88.0 ms = GEMM offload 8.2 ms + loop 79.8 ms, serial fraction 0.907)
+speedup  : 1.213x
+Amdahl ceiling probe (FREE offload, measured): 1.338x
+HONEST EXPECTATION context: prior measured ~1.87x (ceiling ~2.07x); FAIL at 5x bar is acceptable
+fidelity max|diff| final state: 3.608e-16 (threshold 1e-6) -> PASS
+HONEST ABSOLUTE TABLE (analytical estimate, NOT measured):
+  1e25 FLOPs @ 5e9 FLOP/s Pentium, uncut: 2.000e+15 s = 6.338e+07 years
+  serial cut 1e-02 -> Amdahl speedup 1.0e+02x -> 6.338e+05 years
+  serial cut 1e-04 -> Amdahl speedup 1.0e+04x -> 6.338e+03 years
+  serial cut 1e-06 -> Amdahl speedup 1.0e+06x -> 6.338e+01 years
+  serial cut 1e-08 -> Amdahl speedup 1.0e+08x -> 6.338e-01 years
+acceptance >=5x tokens/sec vs naive loop: FAIL (measured 1.213x)
+results.json written

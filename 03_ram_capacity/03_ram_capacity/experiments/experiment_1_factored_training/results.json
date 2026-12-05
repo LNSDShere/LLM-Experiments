@@ -1,0 +1,48 @@
+{
+  "experiment": "experiment_1_factored_training",
+  "round": "03_ram_capacity",
+  "idea": "All-Resident Factor Training",
+  "persona": "P2_LOWRANK",
+  "baseline": {
+    "metric": "bytes_per_param",
+    "value": 16.0,
+    "measured": true
+  },
+  "prototype": {
+    "metric": "bytes_per_param",
+    "value": 2.4641,
+    "measured": true
+  },
+  "reduction_ratio": 6.493,
+  "fidelity": {
+    "metric": "loss_strictly_decreases_both_arms",
+    "value": 0,
+    "measured": true,
+    "threshold": 1,
+    "passed": false
+  },
+  "acceptance": {
+    "criterion": ">=4x measured bytes/param reduction with loss strictly decreasing",
+    "passed": false
+  },
+  "extra": {
+    "rank_floor_probe": {
+      "batch_rows": 256,
+      "target_rank_measured": 256,
+      "factor_r": 220,
+      "svd_eckart_young_floor_mse": 0.00186,
+      "factor_final_mse": 0.00318,
+      "dense_final_mse": 1.2e-05,
+      "factor_last25_mean_mse": 0.003205,
+      "dense_last25_mean_mse": 5.6e-05,
+      "factor_plateau_rel_spread_last25": 0.0261,
+      "factor_over_floor": 1.72,
+      "claim": "factor arm flattens at rank-r capacity floor; dense fits full-rank batch"
+    }
+  },
+  "not_measured": [
+    "100M+ extrapolation"
+  ],
+  "evidence_level": "measured: tracemalloc deltas around actual state allocations in a working training loop (max 200 steps, early stop when train loss < 1e-5 = fp32 resolution); toy 10M-param task; single run; fixed seeds; floor vs SVD/Eckart-Young bound computed on the measured probe batch",
+  "honest_limitations": "toy 2000x5000 task, numpy/BLAS 2 CPUs; metric counts resident state only (params+grads+moments): batch activations and transient Adam update temporaries excluded for BOTH arms; factor optimization nonconvex; BOTH arms can interpolate the 64-row main batch (rank 64 <= r) so capacity binds only in the 256-row probe; arms early-stop at loss<1e-5 where fp32 per-step comparisons become ULP jitter; probe = one fixed noiseless batch; main task has sigma=0.1 noise"
+}

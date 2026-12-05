@@ -1,0 +1,21 @@
+numpy 2.1.3 | threads pinned to 1 | d=128 T=4000 | median of 5 timed runs
+underflow guard: max t*|log gamma| = 19.95 << 709 -> direct float64 cumprod is safe
+[baseline] sequential per-token loop :    3.983 ms -> 1004328.152 tokens/s
+[proto   ] closed-form cumprod/cumsum:   12.259 ms -> 326282.105 tokens/s
+[control ] strided log-depth scan    :   24.125 ms (dead-end control, rel err 1.01e-09)
+[control ] axis-0 cumprod/cumsum     :   15.390 ms (stride-hostile accumulate control)
+speedup scan/loop = 0.3249x (prior round measured 1.22-1.38x with the log-space exp variant)
+max rel err vs sequential float64 reference = 6.662e-10 (threshold 1e-05, passed=True)
+ops/token: loop 256, scan 512 scalar ops (~2x; the win is serial-depth collapse)
+measured effective FLOP/s: loop 2.571e+08 (5.14e-02 of Pentium peak), scan 1.671e+08 (3.34e-02 of peak)
+ACCEPTANCE (>=5x tokens/sec with rel err <=1e-5): FAIL
+HONEST ABSOLUTE TABLE (analytical estimate: years for 1e25 FLOPs on a 5e9 FLOP/s Pentium)
+  sustained = 1e-02 of peak -> 6.338e+09 years
+  sustained = 1e-03 of peak -> 6.338e+10 years
+  sustained = 1e-04 of peak -> 6.338e+11 years
+  sustained = 1e-05 of peak -> 6.338e+12 years
+  sustained = 1e-06 of peak -> 6.338e+13 years
+  sustained = 1e-07 of peak -> 6.338e+14 years
+  sustained = 1e-08 of peak -> 6.338e+15 years
+(analytical estimate only: pure arithmetic, independent of any measurement on this machine)
+results.json written

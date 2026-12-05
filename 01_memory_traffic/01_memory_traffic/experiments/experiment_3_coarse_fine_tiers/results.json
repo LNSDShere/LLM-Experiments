@@ -1,0 +1,40 @@
+{
+ "experiment": "experiment_3_coarse_fine_tiers",
+ "round": "01_memory_traffic",
+ "idea": "Coarse-Fine Tiered Reads",
+ "persona": "P1_IRONCACHE",
+ "baseline": {
+  "metric": "bytes_per_token",
+  "value": 32768,
+  "measured": true
+ },
+ "prototype": {
+  "metric": "bytes_per_token",
+  "value": 33024.0,
+  "measured": true
+ },
+ "reduction_ratio": 0.9922,
+ "fidelity": {
+  "metric": "max_rel_err_vs_dense",
+  "value": 0.0,
+  "measured": true,
+  "threshold": 0.05,
+  "passed": true
+ },
+ "acceptance": {
+  "criterion": ">=10x byte reduction AND rel err <=5%",
+  "passed": false
+ },
+ "extra": {
+  "fallback_fraction": 0.0,
+  "positive_control_ratio": 14.2222
+ },
+ "not_measured": [
+  "activation (x,y) bytes: excluded on both sides per baseline definition",
+  "hardware cache-line granularity / prefetch / TLB effects",
+  "wall-clock latency or speedup; gate-arithmetic byte cost",
+  "real-model (trained) weight distributions"
+ ],
+ "evidence_level": "instrumented_pure_python_prototype_synthetic_200_tokens_per_condition",
+ "honest_limitations": "Pure-python synthetic prototype (no real weights, no hardware timing). Cauchy-Schwarz block bounds exceed typical block contributions by ~sqrt(d)=8x on i.i.d. weights and coarse norm estimates add ~sqrt(2s/512) relative noise; i.i.d. energy is flat (~6.25 percent of output energy per block), so rel err of skipping ~= sqrt(skipped share) means 5 percent fidelity allows skipping essentially nothing, while 10x byte cuts need ~14 of 16 blocks skipped (err ~95 percent). Hence every byte-cutting threshold either violates fidelity (measured 10-30 percent err) or trips the 5 percent certified-share fallback that reads all fine params anyway; the only err-compliant policies are open-everything, where the coarse grid is pure overhead (ratio 0.99x < 1). The win exists only for block-concentrated energy (positive control) with per-regime recalibration of theta, and even there 5 percent err at 200-token worst case forces ~99.99 percent concentration (a 99.94-percent-concentrated variant measured 14.2x but worst-token err 6.5 percent, because the dominant 8-row block's norm fluctuates chi-squared_8 and dips ||y||). Certified skipped-share is a coarse-data surrogate (unbiased estimate, not a rigorous upper bound); true error is measured vs dense. Coarse elements re-read inside opened blocks are double-counted (conservative)."
+}

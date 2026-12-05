@@ -1,0 +1,80 @@
+{
+ "experiment": "experiment_5_drift_carry_audit",
+ "round": "02_selection_problem",
+ "idea": "Drift-Certificate Carry-Forward",
+ "persona": "P3_SYNAPSE",
+ "baseline": {
+  "metric": "ops_per_selection_at_1e6",
+  "value": 1000000.0,
+  "measured": true
+ },
+ "prototype": {
+  "metric": "ops_per_selection_at_1e6",
+  "value": 184856.1,
+  "measured": true
+ },
+ "reduction_ratio": 5.41,
+ "fidelity": {
+  "metric": "min_recall_over_N_over_T",
+  "value": 1.0,
+  "measured": true,
+  "threshold": 0.99,
+  "passed": true
+ },
+ "acceptance": {
+  "criterion": "slope < 1.1 AND recall >= 0.99 at every N",
+  "passed": true
+ },
+ "extra": {
+  "slope": 1.002,
+  "ops_by_N": {
+   "1000": {
+    "baseline_dense": 1000,
+    "prototype": 190.0
+   },
+   "3000": {
+    "baseline_dense": 3000,
+    "prototype": 511.5
+   },
+   "10000": {
+    "baseline_dense": 10000,
+    "prototype": 1897.3
+   },
+   "30000": {
+    "baseline_dense": 30000,
+    "prototype": 5622.3
+   },
+   "100000": {
+    "baseline_dense": 100000,
+    "prototype": 18223.0
+   },
+   "300000": {
+    "baseline_dense": 300000,
+    "prototype": 56017.3
+   },
+   "1000000": {
+    "baseline_dense": 1000000,
+    "prototype": 184856.1
+   }
+  },
+  "recall_by_N": {
+   "1000": 1.0,
+   "3000": 1.0,
+   "10000": 1.0,
+   "30000": 1.0,
+   "100000": 1.0,
+   "300000": 1.0,
+   "1000000": 1.0
+  },
+  "frontier_fraction": 0.0587
+ },
+ "not_measured": [
+  "wall-clock throughput (metric counts logical unit-level ops, not seconds)",
+  "per-unit anchor-drift refinement (block bounds reuse full since-audit slack: valid but loose)",
+  "adversarial jumpy-query regime (only smooth bounded drift simulated)",
+  "seed variance (single seed per N)",
+  "cache/gather overhead of frontier indexing"
+ ],
+ "evidence_level": "measured_prototype_single_seed: 7-point N sweep x T=50 tokens; ops counted from execution; recall vs brute force verified every token at every N; Lipschitz certificate empirically validated at every audit",
+ "honest_limitations": "Slope ~1.0 is expected and honest: audit term N/M, block-bound term N/b and pool term 2k are linear in N, so the mechanism wins only a constant factor (dominated by audit amortization). The naive k-th-slot-score threshold measurably collapses under Zipf(1) (high-norm boundary units have score noise >> kth-best; measured slope 1.27, frontier ~0.9N before the pool fix); the 2k-pool lower-bound threshold is the repair and is provably safe. Adversarial jumpy drift (large ||dx||) inflates certificate slack until every block survives, degrading to ~(1+1/b)*N ops - smooth bounded drift is load-bearing. Per-block max-norm bounds are loose for mixed-norm blocks; exact-score ties ignored (measure zero); single seed."
+}

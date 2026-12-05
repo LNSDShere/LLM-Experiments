@@ -1,0 +1,50 @@
+{
+  "experiment": "experiment_1_fused_step",
+  "round": "04_serial_wall_clock",
+  "idea": "Minimal-call Fused Recurrent Step",
+  "persona": "P4_PACKRAT",
+  "baseline": {
+    "metric": "tokens_per_sec",
+    "value": 37581.06,
+    "measured": true
+  },
+  "prototype": {
+    "metric": "tokens_per_sec",
+    "value": 52650.81,
+    "measured": true
+  },
+  "reduction_ratio": 1.401,
+  "fidelity": {
+    "metric": "max_abs_diff_final_state",
+    "value": 1.942890293094024e-16,
+    "measured": true,
+    "threshold": 1e-08,
+    "passed": true
+  },
+  "acceptance": {
+    "criterion": ">=5x tokens/sec at identical ops/token",
+    "passed": false
+  },
+  "extra": {
+    "calls_per_token_baseline": 29,
+    "calls_per_token_prototype": 13,
+    "amdhahl_ceiling_estimate": 1.399,
+    "ops_per_token_baseline": 101248,
+    "ops_per_token_prototype": 100992,
+    "us_per_token_baseline": 26.61,
+    "us_per_token_prototype": 18.99,
+    "runs": 5,
+    "d": 128,
+    "T": 4000,
+    "blas_threads": 1
+  },
+  "not_measured": [
+    "C-compiled kernel variant",
+    "multithreaded BLAS",
+    "other hosts/BLAS libraries",
+    "backward/training pass",
+    "inter-host variance"
+  ],
+  "evidence_level": "measured_single_machine_numpy_1thread_median_of_5_plus_microbench_floor",
+  "honest_limitations": "Constant-factor mechanism only: fused bias-folded gemv + chained out= ufuncs cut numpy dispatches 29 -> 13 per token (fresh temporaries eliminated); the dgemv math is the irreducible floor (measured Amdahl ceiling approx 1.40x) so >=5x is unreachable in eager numpy - a C/CFFI kernel would amplify the same idea. Literal '<=4 numpy API calls/token' is not expressible in eager numpy (sigmoid alone needs >=3 ufunc dispatches); implemented as 2 fused gemv + 11 chained out= ufuncs. Bias folding changes summation association at ulp level (measured final diff 1.9e-16, well under 1e-8). sigmoid via e^x/(1+e^x) overflows for pre-activations above ~709 (safe at these scales). Inputs pre-augmented with a ones column outside the timed loop."
+}

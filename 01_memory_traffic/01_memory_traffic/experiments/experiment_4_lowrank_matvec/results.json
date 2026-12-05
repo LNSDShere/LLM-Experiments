@@ -1,0 +1,92 @@
+{
+ "experiment": "experiment_4_lowrank_matvec",
+ "round": "01_memory_traffic",
+ "idea": "Low-Rank Trained Factors",
+ "persona": "P2_LOWRANK",
+ "baseline": {
+  "metric": "bytes_per_token",
+  "value": 32768,
+  "measured": true
+ },
+ "prototype": {
+  "metric": "bytes_per_token",
+  "value": 2072,
+  "measured": true
+ },
+ "reduction_ratio": 15.8147,
+ "fidelity": {
+  "metric": "rel_err_vs_trained_dense",
+  "value": 0.02659,
+  "measured": true,
+  "threshold": 0.05,
+  "passed": true
+ },
+ "acceptance": {
+  "criterion": ">=10x byte reduction AND rel err <=5% vs trained dense reference",
+  "passed": true
+ },
+ "extra": {
+  "chosen_r": 3,
+  "sigma_tail_energy": 0.000675,
+  "error_vs_r": {
+   "1": {
+    "measured_rel_err": 0.70354,
+    "mean_per_sample_rel_err": 0.70848,
+    "ey_floor": 0.68415
+   },
+   "2": {
+    "measured_rel_err": 0.39797,
+    "mean_per_sample_rel_err": 0.39044,
+    "ey_floor": 0.41102
+   },
+   "3": {
+    "measured_rel_err": 0.02659,
+    "mean_per_sample_rel_err": 0.0406,
+    "ey_floor": 0.02598
+   },
+   "6": {
+    "measured_rel_err": 0.02142,
+    "mean_per_sample_rel_err": 0.03296,
+    "ey_floor": 0.01922
+   },
+   "12": {
+    "measured_rel_err": 0.01441,
+    "mean_per_sample_rel_err": 0.0215,
+    "ey_floor": 0.01093
+   }
+  },
+  "bytes_conventions": {
+   "dense_params_only_canonical": 32768,
+   "lowrank_params_plus_activations": 2072,
+   "params_only_ratio": 21.33,
+   "both_incl_activations": {
+    "dense": 33792,
+    "ratio": 16.31
+   },
+   "lowrank_param_elements": 384,
+   "dense_param_elements": 8192
+  },
+  "dense_train_mse": 0.6425,
+  "dense_relF_vs_designed_M0": 0.0092,
+  "dense_top8_singular_values": [
+   16.0,
+   11.998,
+   8.999,
+   0.247,
+   0.218,
+   0.196,
+   0.179,
+   0.159
+  ]
+ },
+ "not_measured": [
+  "wall-clock speedup",
+  "backward-pass/optimizer memory traffic",
+  "hardware cache/DRAM profiling",
+  "nonlinear (MLP) dense twin variant",
+  "multi-seed variance",
+  "quantized/sparse variants"
+ ],
+ "evidence_level": "measured_end_to_end_single_seed",
+ "honest_limitations": "Rank bottleneck is a capacity risk: the pass holds only because the trained dense map's spectrum decays (sigma-tail beyond r=3 holds 0.068% of energy; EY floor 2.60%). On a flat-spectrum task (e.g., random Gaussian map) the rank-3 floor is ~88% and P2 would fail the 5% bar at any r<=12. Scope: linear two-matvec map, so Eckart-Young certifies the composite M=W2W1; nonlinear twins untested. Counting: dense baseline charged param touches only (round-canonical 32768 B); prototype conservatively charged params+activations (2072 B); uniform conventions give 21.3x (params-only) and 16.3x (both incl. activations) - >=10x under all three. Single seed; finite-sample noise-fit adds ~1% to measured error; measured rel err sits near the EY floor, confirming GD reached it."
+}

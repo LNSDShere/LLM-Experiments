@@ -1,0 +1,16 @@
+config: d=16 b=100 k=1%N Q=5 seed=20240617
+distribution: n_i=1/rank_i (Zipf(1)), heavy-first block packing (mass-concentration case per spec); directions uniform on S^(d-1); x~N(0,I_d). Adversarial flat norms measured below.
+N=    1000 k=    10 proto_ops=      2510 dense_ops=     17010 ratio=  6.78 recall_min=1.0000 rounds=6
+N=    2000 k=    20 proto_ops=      4481 dense_ops=     34020 ratio=  7.59 recall_min=1.0000 rounds=6
+N=    5000 k=    50 proto_ops=      8749 dense_ops=     85050 ratio=  9.72 recall_min=1.0000 rounds=7
+N=   10000 k=   100 proto_ops=     21371 dense_ops=    170100 ratio=  7.96 recall_min=1.0000 rounds=8
+N=   20000 k=   200 proto_ops=     31784 dense_ops=    340200 ratio= 10.70 recall_min=1.0000 rounds=8
+N=   50000 k=   500 proto_ops=     94778 dense_ops=    850500 ratio=  8.97 recall_min=1.0000 rounds=9
+N=  100000 k=  1000 proto_ops=    136629 dense_ops=   1701000 ratio= 12.45 recall_min=1.0000 rounds=9
+N=  200000 k=  2000 proto_ops=    378482 dense_ops=   3402000 ratio=  8.99 recall_min=1.0000 rounds=10
+N=  500000 k=  5000 proto_ops=    614894 dense_ops=   8505000 ratio= 13.83 recall_min=1.0000 rounds=10
+N= 1000000 k= 10000 proto_ops=   1710542 dense_ops=  17010000 ratio=  9.94 recall_min=1.0000 rounds=11
+ablations@1e6: spectral_bounds ratio=3.15 recall=1.0000 | flat_norms ratio=0.89 recall=1.0000 | sorted_prefix ratio=10.63
+op breakdown@1e6 (one run): {'global_norm_d': 16, 'tau_init_markov': 1, 'round_bookkeep': 11, 'tau_scale': 11, 'block_scan': 110000, 'open_gather': 1601, 'exact_units': 79900, 'exact_dot_d': 1278400, 'cache_hit': 802, 'cert_partition': 149900, 'output_gather': 79900, 'output_write': 10000}
+RESULT: slope=0.933 min_recall=1.0000 ratio@1e6=9.94 acceptance=True
+EXIT OK

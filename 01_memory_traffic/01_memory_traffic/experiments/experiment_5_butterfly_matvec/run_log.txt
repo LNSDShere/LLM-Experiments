@@ -1,0 +1,10 @@
+[task] seed=42 d=64 n_train=1024 n_test=256; noise-free linear target = product of 4 random butterfly stages
+[dense twin] params=8192 (2x 64x64), iters=1500, lr=0.5, train_rel_err=1.21e-03
+[butterfly] params=512 (=L*128), iters=3000, lr=0.5; in-task training-loss floor train_rel_err=1.015e-04
+[fidelity] rel_err_vs_trained_dense over 256 held-out inputs = 1.239e-03 (threshold 0.05)
+[ceiling] random dense target: butterfly rel_err=0.987 vs dense twin on same target rel_err=2.07e-02 -> gap is structural (expressiveness limit)
+[count] pure-python per-element counting verified vs numpy: max |counted-numpy| over 4 tokens = 4.44e-15; counts identical across tokens
+[count] dense twin: 8192 param touches/token = 32768 B/token [BASELINE]; butterfly L=4: 512 touches/token = 2048 B/token [PROTOTYPE]
+[count] reduction_ratio = 16.00; with naive activation I/O too: dense 66048 B vs butterfly 5120 B = 12.90x (still >=10x)
+[acceptance] PASS: 16.00x byte reduction (>=10x), fidelity rel_err=1.239e-03 (<=0.05), chosen_L=4
+[done] results.json written

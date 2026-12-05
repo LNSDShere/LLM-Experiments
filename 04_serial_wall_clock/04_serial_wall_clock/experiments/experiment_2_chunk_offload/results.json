@@ -1,0 +1,41 @@
+{
+ "experiment": "experiment_2_chunk_offload",
+ "round": "04_serial_wall_clock",
+ "idea": "Amdahl-honest Chunk Offload",
+ "persona": "P1_IRONCACHE",
+ "baseline": {
+  "metric": "tokens_per_sec",
+  "value": 37465.92825069944,
+  "measured": true
+ },
+ "prototype": {
+  "metric": "tokens_per_sec",
+  "value": 45463.46197607448,
+  "measured": true
+ },
+ "reduction_ratio": 1.2134615128673807,
+ "fidelity": {
+  "metric": "max_abs_diff_final_state",
+  "value": 3.608224830031759e-16,
+  "measured": true,
+  "threshold": 1e-06,
+  "passed": true
+ },
+ "acceptance": {
+  "criterion": ">=5x tokens/sec vs naive loop",
+  "passed": false
+ },
+ "extra": {
+  "serial_fraction_before": 1.0,
+  "serial_fraction_after": 0.9067723748323897,
+  "amdhahl_ceiling": 1.3382206456076478
+ },
+ "not_measured": [
+  "1e25-FLOP wall-clock years (analytical estimate only)",
+  "multi-thread BLAS / GPU / float32 paths",
+  "autoregressive generation with unknown-ahead inputs (hoist evaporates)",
+  "hardware performance counters / profiler traces"
+ ],
+ "evidence_level": "measured-single-machine-numpy-float64-median-of-3-runs",
+ "honest_limitations": "Offload covers only the input-side map (~49% of executed ops), so Amdahl caps the gain near 2x regardless of GEMM efficiency; per-token Python/numpy call overhead, not FLOPs, dominates at d=128; in real autoregressive generation x_t depends on the previously emitted token, inputs are not known ahead, and the batched GEMM hoist evaporates into a per-token matvec; the absolute-years table is analytical, not measured."
+}
