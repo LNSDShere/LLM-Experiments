@@ -1,0 +1,2 @@
+  step    1  loss 5.5632 nats/B       307 tok/s     26.7s rss 1104MB
+  step    8  loss 5.2278 nats/B       275 tok/s    238.2s rss 1127MB

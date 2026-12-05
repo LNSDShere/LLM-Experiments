@@ -1,0 +1,84 @@
+{
+  "lang": "rust",
+  "n_decode": 200,
+  "rows": 
+  [
+    {
+      "ctx": 64,
+      "tf_prefill_bytes_per_s": 65781.021148,
+      "tf_decode_tok_per_s": 60490.779844,
+      "tf_rss_mb": 12.730469,
+      "tf_kv_cache_bytes": 65536,
+      "gru_prefill_bytes_per_s": 60488.406074,
+      "gru_decode_tok_per_s": 70355.152811,
+      "gru_rss_mb": 13.558594,
+      "gru_state_bytes": 512,
+      "tf_macs_per_token": 147456,
+      "gru_macs_per_token": 131072
+    },
+    {
+      "ctx": 256,
+      "tf_prefill_bytes_per_s": 45970.043334,
+      "tf_decode_tok_per_s": 33929.681414,
+      "tf_rss_mb": 12.812500,
+      "tf_kv_cache_bytes": 262144,
+      "gru_prefill_bytes_per_s": 76068.517529,
+      "gru_decode_tok_per_s": 78922.051058,
+      "gru_rss_mb": 13.585938,
+      "gru_state_bytes": 512,
+      "tf_macs_per_token": 196608,
+      "gru_macs_per_token": 131072
+    },
+    {
+      "ctx": 1024,
+      "tf_prefill_bytes_per_s": 26928.115527,
+      "tf_decode_tok_per_s": 16250.421597,
+      "tf_rss_mb": 13.585938,
+      "tf_kv_cache_bytes": 1048576,
+      "gru_prefill_bytes_per_s": 75485.273000,
+      "gru_decode_tok_per_s": 73276.822248,
+      "gru_rss_mb": 14.617188,
+      "gru_state_bytes": 512,
+      "tf_macs_per_token": 393216,
+      "gru_macs_per_token": 131072
+    },
+    {
+      "ctx": 4096,
+      "tf_prefill_bytes_per_s": 4709.752624,
+      "tf_decode_tok_per_s": 2018.415152,
+      "tf_rss_mb": 16.679688,
+      "tf_kv_cache_bytes": 4194304,
+      "gru_prefill_bytes_per_s": 77481.514814,
+      "gru_decode_tok_per_s": 77248.351906,
+      "gru_rss_mb": 17.453125,
+      "gru_state_bytes": 512,
+      "tf_macs_per_token": 1179648,
+      "gru_macs_per_token": 131072
+    },
+    {
+      "ctx": 8192,
+      "tf_prefill_bytes_per_s": 2047.673598,
+      "tf_decode_tok_per_s": 981.104795,
+      "tf_rss_mb": 20.546875,
+      "tf_kv_cache_bytes": 8388608,
+      "gru_prefill_bytes_per_s": 77897.940063,
+      "gru_decode_tok_per_s": 76084.740140,
+      "gru_rss_mb": 21.578125,
+      "gru_state_bytes": 512,
+      "tf_macs_per_token": 2228224,
+      "gru_macs_per_token": 131072
+    },
+    {
+      "ctx": 16384,
+      "tf_prefill_bytes_per_s": 1022.292675,
+      "tf_decode_tok_per_s": 490.462219,
+      "tf_rss_mb": 28.648438,
+      "tf_kv_cache_bytes": 16777216,
+      "gru_prefill_bytes_per_s": 77056.676149,
+      "gru_decode_tok_per_s": 72311.207189,
+      "gru_rss_mb": 29.421875,
+      "gru_state_bytes": 512,
+      "tf_macs_per_token": 4325376,
+      "gru_macs_per_token": 131072
+    }
+  ]}

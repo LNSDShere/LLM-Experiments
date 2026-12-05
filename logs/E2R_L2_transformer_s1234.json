@@ -1,0 +1,18 @@
+{
+  "config": "L2",
+  "arm": "transformer",
+  "lang": "rust",
+  "T": 4096,
+  "B": 2,
+  "steps": 16,
+  "params": 165376,
+  "tokens_trained": 131072,
+  "train_wall_s": 31.124878,
+  "train_tokens_per_sec": 4211.165147,
+  "final_window_loss_nats": 3.470368,
+  "OOM": false,
+  "steps_completed": 16,
+  "peak_rss_mb": 787.312500,
+  "eval_protocol": "chunked fresh windows at train T, first bytes as noted",
+  "val_nats": 3.469999,
+  "test_nats": 3.649032}

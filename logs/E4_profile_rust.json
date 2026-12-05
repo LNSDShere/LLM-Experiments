@@ -1,0 +1,70 @@
+{
+  "adam_alone_us": 1281.6762924194336,
+  "calibration": {
+    "effective_gflops_large_gemm": 117.03830453759079,
+    "effective_gflops_tiny_matvec": 5.16640209725044,
+    "gemm_2048x128x384_us": 1720.1769351959229,
+    "tiny_matvec_128x128_us": 6.342518329620361
+  },
+  "gru_decode_batch_scaling": [
+    {
+      "batch": 1,
+      "floor_us_at_gemm": 2.2398137177030244,
+      "gflops_effective": 4.398556743686268,
+      "macs": 131072.0,
+      "tok_per_s": 16779.16238283641,
+      "us_per_iter": 59.59773063659668
+    },
+    {
+      "batch": 8,
+      "floor_us_at_gemm": 17.918509741624195,
+      "gflops_effective": 25.813199697170585,
+      "macs": 1048576.0,
+      "tok_per_s": 98469.54230182871,
+      "us_per_iter": 81.24339580535889
+    },
+    {
+      "batch": 64,
+      "floor_us_at_gemm": 143.34807793299356,
+      "gflops_effective": 51.487409927555625,
+      "macs": 8388608.0,
+      "tok_per_s": 196408.88186475993,
+      "us_per_iter": 325.85084438323975
+    },
+    {
+      "batch": 256,
+      "floor_us_at_gemm": 573.3923117319742,
+      "gflops_effective": 56.61646362258021,
+      "macs": 33554432.0,
+      "tok_per_s": 215974.66897041403,
+      "us_per_iter": 1185.3241920471191
+    }
+  ],
+  "gru_step_batch1_us": 48.05978139241537,
+  "gru_train_batch_scaling": [
+    {
+      "batch": 16,
+      "ms_per_iter": 20.929455757141113,
+      "overhead_vs_gemm_floor_pct": 67.04377352503764,
+      "tok_per_s": 48926.26028513006
+    },
+    {
+      "batch": 64,
+      "ms_per_iter": 71.32315635681152,
+      "overhead_vs_gemm_floor_pct": 61.31658108458493,
+      "tok_per_s": 57428.75398711688
+    },
+    {
+      "batch": 256,
+      "ms_per_iter": 257.849383354187,
+      "overhead_vs_gemm_floor_pct": 57.1994549712715,
+      "tok_per_s": 63540.970262839895
+    }
+  ],
+  "tf_decode_ctx1024_us": 239.06469345092773,
+  "tf_train_16x64": {
+    "ms_per_iter": 17.489290237426758,
+    "overhead_vs_gemm_floor_pct": 58.10234164095167,
+    "tok_per_s": 58550.117591888265
+  }
+}

@@ -1,0 +1,47 @@
+[package]
+name = "lns_core"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "lns_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "parity"
+path = "src/bin/parity.rs"
+
+[[bin]]
+name = "gate"
+path = "src/bin/gate.rs"
+
+[[bin]]
+name = "race"
+path = "src/bin/race.rs"
+
+[[bin]]
+name = "race_long"
+path = "src/bin/race_long.rs"
+
+[[bin]]
+name = "decode"
+path = "src/bin/decode.rs"
+
+[[bin]]
+name = "profile"
+path = "src/bin/profile.rs"
+
+[[bin]]
+name = "ultimate"
+path = "src/bin/ultimate.rs"
+
+[dependencies]
+matrixmultiply = "0.3"
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+overflow-checks = false

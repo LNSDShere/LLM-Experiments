@@ -1,0 +1,53 @@
+=== U0 hardware: 2 cores | Intel(R) Xeon(R) Processor | total 4042 MB | avail 3400 MB ===
+=== U1 peak compute ===
+  sgemm   128x  128x  128:     0.05 ms     83.7 GFLOPS
+  sgemm   256x  256x  256:     0.37 ms     91.3 GFLOPS
+  sgemm   512x  512x  512:     2.04 ms    131.3 GFLOPS
+  sgemm  1024x 1024x 1024:    16.15 ms    133.0 GFLOPS
+  sgemm  2048x 2048x 2048:   127.56 ms    134.7 GFLOPS
+  sgemm  4096x 4096x 4096:  1034.17 ms    132.9 GFLOPS
+  matvec   128x  128:     5.90 us     5.6 GFLOPS    11.3 GB/s
+  matvec   512x  512:   129.07 us     4.1 GFLOPS     8.2 GB/s
+  matvec  1024x 1024:   652.63 us     3.2 GFLOPS     6.4 GB/s
+  matvec  2048x 2048:  2657.32 us     3.2 GFLOPS     6.3 GB/s
+  matvec  4096x 4096: 11246.23 us     3.0 GFLOPS     6.0 GB/s
+  => sustained peak 134.7 GFLOPS (sgemm) | matvec bandwidth 11.3 GB/s
+=== U2 training throughput ramp (B=16, T=64) ===
+  GRU d=  128:    15.91 ms/step      64353 tok/s    50.6 GFLOPS eff  train-RAM     2.6 MB
+  GRU d=  256:    43.52 ms/step      23529 tok/s    64.8 GFLOPS eff  train-RAM     8.4 MB
+  GRU d=  512:   181.79 ms/step       5633 tok/s    57.6 GFLOPS eff  train-RAM    29.4 MB
+  GRU d= 1024:   663.47 ms/step       1543 tok/s    60.7 GFLOPS eff  train-RAM   109.2 MB
+  GRU d= 2048:  2417.49 ms/step        424 tok/s    65.3 GFLOPS eff  train-RAM   419.6 MB
+  TF  d=  128:    17.05 ms/step      60065 tok/s   rss 21 MB
+  TF  d=  256:    41.33 ms/step      24776 tok/s   rss 40 MB
+  TF  d=  512:   138.08 ms/step       7416 tok/s   rss 24 MB
+  TF  d= 1024:   456.22 ms/step       2245 tok/s   rss 82 MB
+  GRU d=  128 B=8 T=  1024:   152.96 ms/step      53556 tok/s
+  GRU d=  512 B=8 T=  1024:  1869.38 ms/step       4382 tok/s
+  GRU d=  128 B=1 T= 16384:   894.72 ms/step      18312 tok/s
+  GRU d= 1024 B=1 T=  8192: 39712.08 ms/step        206 tok/s
+=== U3 memory ceilings ===
+  GRU: max TRAINABLE d = 5760 (202.0 M params, analytic 16B/param ceiling) — verified at d=2048 (26226944 params), peakRSS 778 MB
+  GRU: max RUNNABLE (fp32, batch-1) d = 12160 (893.4 M params, 3.57 GB weights)
+  TF attention buffer @B=1,T=4096: 0.27 GB (fits)
+  TF attention buffer @B=1,T=8192: 1.07 GB (fits)
+  TF attention buffer @B=1,T=16384: 4.29 GB (OVER RAM)
+  TF attention buffer @B=1,T=32768: 17.18 GB (OVER RAM)
+=== U4 decode wall (batch-1, step() incl head) ===
+  GRU d=  128:     48.2 us/tok      20763 tok/s
+  GRU d=  256:    199.2 us/tok       5019 tok/s
+  GRU d=  512:   1059.4 us/tok        944 tok/s
+  GRU d= 1024:   4215.8 us/tok        237 tok/s
+  GRU d= 2048:  18222.2 us/tok         55 tok/s
+  GRU d= 4096: 132138.6 us/tok          8 tok/s
+=== U5 frontier extrapolation ===
+  sustained sgemm peak 134.7 GFLOPS | real-training effective 50.6 GFLOPS (37.6% utilization)
+  GPT-2-small              1e8 params: train 2480000000 tokens =  1.845e18 FLOPs =>        422 days here | trainRAM    2.0 GB | weights    0.5 GB
+  GPT-2-medium             4e8 params: train 7100000000 tokens =  1.512e19 FLOPs =>       3459 days here | trainRAM    5.7 GB | weights    1.4 GB
+  GPT-2-xl                 2e9 params: train 30000000000 tokens =  2.700e20 FLOPs =>      61748 days here | trainRAM   24.0 GB | weights    6.0 GB
+  7B (Llama-2-class)       7e9 params: train 140000000000 tokens =  5.880e21 FLOPs =>    1344725 days here | trainRAM  112.0 GB | weights   28.0 GB
+  70B (Llama-2-70B)       7e10 params: train 1400000000000 tokens =  5.880e23 FLOPs =>  134472546 days here | trainRAM 1120.0 GB | weights  280.0 GB
+  ~400B (frontier)        4e11 params: train 8000000000000 tokens =  1.920e25 FLOPs => 4390940286 days here | trainRAM 6400.0 GB | weights 1600.0 GB
+  TRAINABLE HERE: ~1093159935.5 M params Chinchilla-optimal in 30 days; ~13300112548 M params in 1 year of continuous compute
+  RUNNABLE HERE: GRU d=12160 (~893 M params) at ~3 tok/s (bandwidth model 11.3 GB/s)
+saved logs/ultimate_report.json

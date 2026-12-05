@@ -1,0 +1,13 @@
+{
+"lang": "rust",
+"calibration": {"tiny_matvec_us": 1.434, "tiny_gflops": 22.86, "gemm_us": 1452.2, "gemm_gflops": 138.6},
+"gru_decode_batch_scaling": [
+{"batch": 1, "us": 41.07, "tok_s": 24351, "floor_us": 1.9},
+{"batch": 8, "us": 55.36, "tok_s": 144518, "floor_us": 15.1},
+{"batch": 64, "us": 206.06, "tok_s": 310592, "floor_us": 121.0},
+{"batch": 256, "us": 706.12, "tok_s": 362546, "floor_us": 484.1}
+],
+"gru_step_batch1_us": 12.10,
+"tf_decode_ctx1024_us": 61.20,
+"adam_alone_us": 1362.07
+}

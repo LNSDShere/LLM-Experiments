@@ -1,0 +1,83 @@
+{
+  "n_decode": 200,
+  "rows": [
+    {
+      "ctx": 64,
+      "gru_decode_s": 0.009680747985839844,
+      "gru_decode_tok_per_s": 20659.560634420253,
+      "gru_prefill_bytes_per_s": 20245.528018704277,
+      "gru_rss_mb": 3.74609375,
+      "gru_state_bytes": 512,
+      "tf_decode_s": 0.0067636966705322266,
+      "tf_decode_tok_per_s": 29569.628820191054,
+      "tf_kv_cache_bytes": 65536,
+      "tf_prefill_bytes_per_s": 33038.20996923077,
+      "tf_rss_mb": 4.98828125
+    },
+    {
+      "ctx": 256,
+      "gru_decode_s": 0.00969243049621582,
+      "gru_decode_tok_per_s": 20634.659188743757,
+      "gru_prefill_bytes_per_s": 20051.950100844104,
+      "gru_rss_mb": 4.12109375,
+      "gru_state_bytes": 512,
+      "tf_decode_s": 0.013371706008911133,
+      "tf_decode_tok_per_s": 14956.95462244807,
+      "tf_kv_cache_bytes": 262144,
+      "tf_prefill_bytes_per_s": 21860.454904515656,
+      "tf_rss_mb": 5.1484375
+    },
+    {
+      "ctx": 1024,
+      "gru_decode_s": 0.009723901748657227,
+      "gru_decode_tok_per_s": 20567.87544440358,
+      "gru_prefill_bytes_per_s": 20702.728230638342,
+      "gru_rss_mb": 4.12109375,
+      "gru_state_bytes": 512,
+      "tf_decode_s": 0.0391993522644043,
+      "tf_decode_tok_per_s": 5102.125123164694,
+      "tf_kv_cache_bytes": 1048576,
+      "tf_prefill_bytes_per_s": 9014.196777531288,
+      "tf_rss_mb": 6.4375
+    },
+    {
+      "ctx": 4096,
+      "gru_decode_s": 0.009734869003295898,
+      "gru_decode_tok_per_s": 20544.703778991454,
+      "gru_prefill_bytes_per_s": 20649.94847570247,
+      "gru_rss_mb": 4.12109375,
+      "gru_state_bytes": 512,
+      "tf_decode_s": 0.20902371406555176,
+      "tf_decode_tok_per_s": 956.8292329609939,
+      "tf_kv_cache_bytes": 4194304,
+      "tf_prefill_bytes_per_s": 2014.7286444760246,
+      "tf_rss_mb": 11.078125
+    },
+    {
+      "ctx": 8192,
+      "gru_decode_s": 0.009718179702758789,
+      "gru_decode_tok_per_s": 20579.9857707122,
+      "gru_prefill_bytes_per_s": 20154.053199832244,
+      "gru_rss_mb": 5.18359375,
+      "gru_state_bytes": 512,
+      "tf_decode_s": 0.4256856441497803,
+      "tf_decode_tok_per_s": 469.8302673548199,
+      "tf_kv_cache_bytes": 8388608,
+      "tf_prefill_bytes_per_s": 975.5779233893493,
+      "tf_rss_mb": 17.09765625
+    },
+    {
+      "ctx": 16384,
+      "gru_decode_s": 0.00971364974975586,
+      "gru_decode_tok_per_s": 20589.583231063767,
+      "gru_prefill_bytes_per_s": 20379.090969372413,
+      "gru_rss_mb": 5.30859375,
+      "gru_state_bytes": 512,
+      "tf_decode_s": 0.8626003265380859,
+      "tf_decode_tok_per_s": 231.85708820986576,
+      "tf_kv_cache_bytes": 16777216,
+      "tf_prefill_bytes_per_s": 483.2546300622125,
+      "tf_rss_mb": 29.19921875
+    }
+  ]
+}

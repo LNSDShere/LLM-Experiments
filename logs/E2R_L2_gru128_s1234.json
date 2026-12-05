@@ -1,0 +1,18 @@
+{
+  "config": "L2",
+  "arm": "gru128",
+  "lang": "rust",
+  "T": 4096,
+  "B": 2,
+  "steps": 16,
+  "params": 164864,
+  "tokens_trained": 131072,
+  "train_wall_s": 5.366817,
+  "train_tokens_per_sec": 24422.671255,
+  "final_window_loss_nats": 3.871030,
+  "OOM": false,
+  "steps_completed": 16,
+  "peak_rss_mb": 122.902344,
+  "eval_protocol": "streaming batch-1, reset at \n\n, first 16384 bytes",
+  "val_nats": 3.671587,
+  "test_nats": 3.775081}

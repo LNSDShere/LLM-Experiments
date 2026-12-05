@@ -1,0 +1,106 @@
+=== E1 RACE gru128 seed 1234: 164,864 params, 2000 steps x 16x64 ===
+  step     1  loss 5.5433 nats/B     20964 tok/s      0.0s
+  step   200  loss 2.5724 nats/B     31545 tok/s      6.5s
+  step   400  loss 2.1988 nats/B     31092 tok/s     13.2s
+  step   600  loss 2.0708 nats/B     30927 tok/s     19.9s
+  step   800  loss 1.9712 nats/B     30894 tok/s     26.5s
+  step  1000  loss 1.8258 nats/B     30850 tok/s     33.2s
+  step  1200  loss 1.8410 nats/B     30789 tok/s     39.9s
+  step  1400  loss 1.7436 nats/B     30771 tok/s     46.6s
+  step  1600  loss 1.7372 nats/B     30596 tok/s     53.6s
+  step  1800  loss 1.7537 nats/B     30525 tok/s     60.4s
+  step  2000  loss 1.6265 nats/B     30454 tok/s     67.2s
+{
+ "train_wall_s": 67.248770236969,
+ "train_tokens_per_sec": 30454.088495348322,
+ "val_nats": 1.7243079189847987,
+ "test_nats": 1.7417989500947264,
+ "final_window_loss_nats": 1.6264824202192232,
+ "peak_rss_mb": 78.51171875
+}
+=== E1 RACE transformer seed 1234: 165,376 params, 2000 steps x 16x64 ===
+  step     1  loss 5.5657 nats/B     16014 tok/s      0.1s
+  step   200  loss 2.7829 nats/B     21447 tok/s      9.5s
+  step   400  loss 2.4950 nats/B     21189 tok/s     19.3s
+  step   600  loss 2.5518 nats/B     20918 tok/s     29.4s
+  step   800  loss 2.3373 nats/B     20452 tok/s     40.1s
+  step  1000  loss 2.2062 nats/B     20135 tok/s     50.9s
+  step  1200  loss 2.1814 nats/B     19936 tok/s     61.6s
+  step  1400  loss 2.0909 nats/B     19513 tok/s     73.5s
+  step  1600  loss 2.1082 nats/B     19440 tok/s     84.3s
+  step  1800  loss 2.0877 nats/B     19396 tok/s     95.0s
+  step  2000  loss 1.9119 nats/B     19348 tok/s    105.8s
+{
+ "train_wall_s": 105.84831595420837,
+ "train_tokens_per_sec": 19348.4419807491,
+ "val_nats": 2.009485174556329,
+ "test_nats": 2.0012226777972404,
+ "final_window_loss_nats": 1.9118809190547026,
+ "peak_rss_mb": 89.15234375
+}
+=== E2 L1 gru128: T=1024 B=8 steps=64 (524,288 tokens), 164,864 params ===
+  step    1  loss 5.5437 nats/B     26480 tok/s      0.3s
+  step   10  loss 5.1483 nats/B     29584 tok/s      2.8s
+  step   20  loss 3.4355 nats/B     30339 tok/s      5.4s
+  step   30  loss 3.2347 nats/B     30450 tok/s      8.1s
+  step   40  loss 3.2248 nats/B     30384 tok/s     10.8s
+  step   50  loss 3.1430 nats/B     30606 tok/s     13.4s
+  step   60  loss 3.1428 nats/B     30592 tok/s     16.1s
+  step   64  loss 3.0637 nats/B     30584 tok/s     17.1s
+{
+ "train_wall_s": 17.142848253250122,
+ "train_tokens_per_sec": 30583.48252604989,
+ "val_nats": 3.0895146540376515,
+ "test_nats": 3.2131801737480488,
+ "peak_rss_mb": 221.89453125
+}
+=== E2 L1 transformer: T=1024 B=8 steps=64 (524,288 tokens), 165,376 params ===
+  step    1  loss 5.5553 nats/B      9768 tok/s      0.8s
+  step   10  loss 4.8496 nats/B     10541 tok/s      7.8s
+  step   20  loss 3.5278 nats/B     10894 tok/s     15.0s
+  step   30  loss 3.3622 nats/B     10984 tok/s     22.4s
+  step   40  loss 3.2587 nats/B     10829 tok/s     30.3s
+  step   50  loss 3.1690 nats/B     10789 tok/s     38.0s
+  step   60  loss 3.1951 nats/B     10716 tok/s     45.9s
+  step   64  loss 3.1227 nats/B     10692 tok/s     49.0s
+{
+ "train_wall_s": 49.03554582595825,
+ "train_tokens_per_sec": 10691.998858559751,
+ "val_nats": 3.20597863083709,
+ "test_nats": 3.3140515269400264,
+ "peak_rss_mb": 657.7265625
+}
+=== E2 L3 gru128: T=16384 B=1 steps=32 (524,288 tokens), 164,864 params ===
+  step    1  loss 5.5441 nats/B      7505 tok/s      2.2s
+  step   10  loss 5.1384 nats/B      7629 tok/s     21.5s
+  step   20  loss 3.3511 nats/B      7629 tok/s     43.0s
+  step   30  loss 3.2616 nats/B      7634 tok/s     64.4s
+  step   32  loss 3.2738 nats/B      7636 tok/s     68.7s
+{
+ "train_wall_s": 68.65691757202148,
+ "train_tokens_per_sec": 7636.346322277271,
+ "val_nats": 3.205385813511954,
+ "test_nats": 3.3524727491438044,
+ "peak_rss_mb": 382.15234375
+}
+ctx=    64  tf: prefill     11041 B/s decode    11904 tok/s | gru: prefill     29324 B/s decode    28809 tok/s | kv   0.07 MB vs state 512 B
+ctx=   256  tf: prefill     10745 B/s decode     9924 tok/s | gru: prefill     30497 B/s decode    29372 tok/s | kv   0.26 MB vs state 512 B
+ctx=  1024  tf: prefill      6807 B/s decode     4582 tok/s | gru: prefill     30726 B/s decode    29370 tok/s | kv   1.05 MB vs state 512 B
+ctx=  4096  tf: prefill      2013 B/s decode     1006 tok/s | gru: prefill     30804 B/s decode    28748 tok/s | kv   4.19 MB vs state 512 B
+ctx=  8192  tf: prefill       951 B/s decode      460 tok/s | gru: prefill     30776 B/s decode    28544 tok/s | kv   8.39 MB vs state 512 B
+ctx= 16384  tf: prefill       460 B/s decode      202 tok/s | gru: prefill     29124 B/s decode    28553 tok/s | kv  16.78 MB vs state 512 B
+saved logs/E3_decode_race.json
+calibration: tiny 128x128 matvec 1.51 us (21.69 GFLOPS) | 2048x128x384 GEMM 1196 us (168.4 GFLOPS)
+gru decode batch=   1:     41.6 us/iter =     24032 tok/s (  6.30 GFLOPS eff; gemm-floor    1.6 us)
+gru decode batch=   8:     50.5 us/iter =    158266 tok/s ( 41.49 GFLOPS eff; gemm-floor   12.5 us)
+gru decode batch=  64:    326.7 us/iter =    195904 tok/s ( 51.36 GFLOPS eff; gemm-floor   99.6 us)
+gru decode batch= 256:   1023.5 us/iter =    250120 tok/s ( 65.57 GFLOPS eff; gemm-floor  398.6 us)
+gru train batch=  16:     37.9 ms/iter =     27052 tok/s (gemm-floor overhead  87.3%)
+gru train batch=  64:    117.4 ms/iter =     34895 tok/s (gemm-floor overhead  83.7%)
+gru train batch= 256:    391.0 ms/iter =     41907 tok/s (gemm-floor overhead  80.4%)
+gru step() path batch-1 (incl head/softmax): 34.3 us/iter = 29176 tok/s
+tf train batch=16:     48.7 ms/iter =     21042 tok/s
+tf decode ctx=1024: 206.7 us/iter = 4837 tok/s
+adam update alone: 824.8 us/iter (pure elementwise/interpreter)
+saved logs/E4_profile.json
+[pyrerun] DONE
