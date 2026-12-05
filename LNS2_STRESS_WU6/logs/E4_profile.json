@@ -1,0 +1,74 @@
+{
+ "calibration": {
+  "tiny_matvec_128x128_us": 1.8754518999912762,
+  "effective_gflops_tiny_matvec": 17.47205566837114,
+  "gemm_2048x128x384_us": 1311.6673249987798,
+  "effective_gflops_large_gemm": 153.4890655297732
+ },
+ "gru_decode_batch_scaling": [
+  {
+   "batch": 1,
+   "us_per_iter": 41.998039499958395,
+   "tok_per_s": 23810.635255985955,
+   "macs": 131072,
+   "gflops_effective": 6.241815168545182,
+   "floor_us_at_tiny": 15.00361519993021,
+   "floor_us_at_gemm": 1.7079001627588277
+  },
+  {
+   "batch": 8,
+   "us_per_iter": 51.44532750000508,
+   "tok_per_s": 155504.89011852845,
+   "macs": 1048576,
+   "gflops_effective": 40.76467391523152,
+   "floor_us_at_tiny": 120.02892159944167,
+   "floor_us_at_gemm": 13.663201302070622
+  },
+  {
+   "batch": 64,
+   "us_per_iter": 346.81065100016895,
+   "tok_per_s": 184538.7384021514,
+   "macs": 8388608,
+   "gflops_effective": 48.375723039693575,
+   "floor_us_at_tiny": 960.2313727955334,
+   "floor_us_at_gemm": 109.30561041656497
+  },
+  {
+   "batch": 256,
+   "us_per_iter": 1097.4161374999767,
+   "tok_per_s": 233275.2282859568,
+   "macs": 33554432,
+   "gflops_effective": 61.15170144379386,
+   "floor_us_at_tiny": 3840.9254911821336,
+   "floor_us_at_gemm": 437.2224416662599
+  }
+ ],
+ "gru_train_batch_scaling": [
+  {
+   "batch": 16,
+   "ms_per_iter": 33.35381609999786,
+   "tok_per_s": 30701.13467466368,
+   "overhead_vs_gemm_floor_pct": 84.23113395973239
+  },
+  {
+   "batch": 64,
+   "ms_per_iter": 131.49862000000212,
+   "tok_per_s": 31148.615856196317,
+   "overhead_vs_gemm_floor_pct": 84.00129649991524
+  },
+  {
+   "batch": 256,
+   "ms_per_iter": 419.564454500005,
+   "tok_per_s": 39050.01919079349,
+   "overhead_vs_gemm_floor_pct": 79.94293930778805
+  }
+ ],
+ "gru_step_batch1_us": 43.91252099988681,
+ "tf_train_16x64": {
+  "ms_per_iter": 53.582420499969885,
+  "tok_per_s": 19110.74547295928,
+  "overhead_vs_gemm_floor_pct": 89.57226015689473
+ },
+ "tf_decode_ctx1024_us": 258.5413939996215,
+ "adam_alone_us": 963.3663249996971
+}
