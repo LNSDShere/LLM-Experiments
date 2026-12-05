@@ -1,0 +1,31 @@
+=== ssm_diag seed 9012: 148,608 params, state 1024 B, 2000 steps x 16x64 ===
+step     1  loss 5.5392 nats/B     38719 tok/s     0.0s
+step   100  loss 2.9470 nats/B     39475 tok/s     2.6s
+step   200  loss 2.5008 nats/B     40793 tok/s     5.1s
+step   300  loss 2.3893 nats/B     40854 tok/s     7.6s
+step   400  loss 2.2623 nats/B     39794 tok/s    10.2s
+step   500  loss 2.2494 nats/B     42648 tok/s    12.6s
+step   600  loss 2.1410 nats/B     42305 tok/s    15.0s
+step   700  loss 2.1222 nats/B     41624 tok/s    17.5s
+step   800  loss 2.1010 nats/B     40138 tok/s    20.0s
+step   900  loss 2.0343 nats/B     42477 tok/s    22.4s
+step  1000  loss 2.0002 nats/B     41886 tok/s    24.9s
+step  1100  loss 2.0318 nats/B     42283 tok/s    27.3s
+step  1200  loss 1.9980 nats/B     39638 tok/s    29.9s
+step  1300  loss 1.9210 nats/B     42260 tok/s    32.3s
+step  1400  loss 1.8779 nats/B     42547 tok/s    34.7s
+step  1500  loss 1.9093 nats/B     41462 tok/s    37.2s
+step  1600  loss 1.8945 nats/B     39400 tok/s    39.8s
+step  1700  loss 1.8219 nats/B     43465 tok/s    42.1s
+step  1800  loss 1.7869 nats/B     42934 tok/s    44.5s
+step  1900  loss 1.7302 nats/B     43074 tok/s    46.9s
+step  2000  loss 1.8497 nats/B     41333 tok/s    49.4s
+{
+ "val_nats": 1.8624630999370564,
+ "test_nats": 1.8630928953346568,
+ "train_tokens_per_sec": 41474.33826030658,
+ "peak_rss_mb": 84.796875,
+ "macs_per_token_inference": 114944
+}
+
+--- stderr ---

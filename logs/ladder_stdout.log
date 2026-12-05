@@ -1,0 +1,52 @@
+
+>>> RUN ssm_dense seed=1234
+<<< ssm_dense s1234: val=1.7162 test=1.7354 (62s)
+
+>>> RUN ssm_dense seed=5678
+<<< ssm_dense s5678: val=1.7316 test=1.7578 (64s)
+
+>>> RUN ssm_dense seed=9012
+<<< ssm_dense s9012: val=1.7435 test=1.7639 (62s)
+
+>>> RUN ssm_diag seed=1234
+<<< ssm_diag s1234: val=1.8559 test=1.8628 (56s)
+
+>>> RUN ssm_diag seed=5678
+<<< ssm_diag s5678: val=1.8697 test=1.8748 (58s)
+
+>>> RUN ssm_diag seed=9012
+<<< ssm_diag s9012: val=1.8625 test=1.8631 (57s)
+
+>>> RUN ssm_diag_lr seed=1234
+<<< ssm_diag_lr s1234: val=1.8735 test=1.8781 (54s)
+
+>>> RUN ssm_diag_lr seed=5678
+<<< ssm_diag_lr s5678: val=1.8839 test=1.8796 (53s)
+
+>>> RUN ssm_diag_lr seed=9012
+<<< ssm_diag_lr s9012: val=1.8811 test=1.8774 (55s)
+
+>>> RUN gru64 seed=1234
+<<< gru64 s1234: val=1.9567 test=1.9522 (49s)
+
+>>> RUN gru64 seed=5678
+<<< gru64 s5678: val=1.9230 test=1.9179 (48s)
+
+>>> RUN gru64 seed=9012
+<<< gru64 s9012: val=1.9360 test=1.9247 (49s)
+
+>>> RUN gru128 seed=1234
+<<< gru128 s1234: val=1.7243 test=1.7418 (73s)
+
+>>> RUN gru128 seed=5678
+<<< gru128 s5678: val=1.7358 test=1.7576 (73s)
+
+>>> RUN gru128 seed=9012
+<<< gru128 s9012: val=1.7387 test=1.7567 (75s)
+
+=== LADDER SUMMARY (mean val nats/B) ===
+ssm_dense    val 1.7304±0.0137  test 1.7524±0.0150  params 181,120  MACs/tok 147,456  train 38,013 tok/s  RSS 85 MB
+ssm_diag     val 1.8627±0.0069  test 1.8669±0.0068  params 148,608  MACs/tok 114,944  train 41,708 tok/s  RSS 85 MB
+ssm_diag_lr  val 1.8795±0.0054  test 1.8783±0.0011  params 128,128  MACs/tok  94,464  train 44,507 tok/s  RSS 86 MB
+gru64        val 1.9386±0.0170  test 1.9316±0.0182  params  57,984  MACs/tok  40,960  train 48,025 tok/s  RSS 72 MB
+gru128       val 1.7329±0.0076  test 1.7520±0.0089  params 164,864  MACs/tok 131,072  train 31,043 tok/s  RSS 80 MB

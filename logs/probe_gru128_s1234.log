@@ -1,0 +1,29 @@
+probe step    1 loss 2.5244 (0.0s)
+probe step  100 loss 1.3254 (3.1s)
+probe step  200 loss 1.2945 (6.4s)
+probe step  300 loss 1.2131 (9.6s)
+probe step  400 loss 1.1622 (12.9s)
+probe step  500 loss 1.1537 (16.1s)
+probe step  600 loss 1.1125 (19.4s)
+{
+ "arm": "gru128",
+ "seed": 1234,
+ "probe_steps": 600,
+ "probe_val_zero_shot_recall": {
+  "recall_nll_carried": 6.425786980787913,
+  "recall_nll_reset": 6.245592764880922,
+  "recall_gain_nats": -0.18019421590699025,
+  "n_spans": 120,
+  "n_scored_bytes": 1800
+ },
+ "probe_train_tokens_per_sec": 31623.656643650105,
+ "probe_val_after_continuation_recall": {
+  "recall_nll_carried": 1.5571395104461245,
+  "recall_nll_reset": 1.6262212415536246,
+  "recall_gain_nats": 0.06908173110750004,
+  "n_spans": 120,
+  "n_scored_bytes": 1800
+ },
+ "probe_val_overall_nats_after": 1.155854245963188,
+ "main_val_nats_after_continuation": 2.9580992549191554
+}

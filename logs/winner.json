@@ -1,0 +1,5 @@
+{
+ "arm": "gru128",
+ "seed": 1234,
+ "rule_outcome": "val tie with ssm_dense (delta 0.0025 < band 0.022); MAC tiebreak 131,072 < 147,456 -> gru128"
+}

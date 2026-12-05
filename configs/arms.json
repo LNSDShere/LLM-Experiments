@@ -1,0 +1,92 @@
+{
+ "budget_frozen": {
+  "steps": 2000,
+  "batch": 16,
+  "seq_len": 64,
+  "tokens_per_run": 2048000,
+  "optimizer": "adam(b1=0.9,b2=0.999,eps=1e-8), global grad-norm clip 1.0",
+  "lr": 0.001,
+  "dtype": "float32",
+  "window_state": "zero-initialized per window (protocol identical to experiment_2)",
+  "seeds": [
+   1234,
+   5678,
+   9012
+  ],
+  "eval_protocol": "batch-1 streaming, state carried, reset at b'\\n\\n' (identical to experiment_2)"
+ },
+ "selection_rule_frozen": "Rank arms by MEAN VAL nats/byte over 3 seeds (selection on val only; test reported for transparency). Tie band = max(2 x pooled seed std, 0.02 nats/B). A lever (diag gate / lowrank head) is RETAINED only if its arm's mean val is within the tie band of the no-lever reference AND its MAC cut is >= 1.25x. LNS-1 = best arm under this rule; if the full-lever arm fails parity, the fallback is declared honestly.",
+ "arms": {
+  "ssm_dense": {
+   "family": "ssm",
+   "d": 128,
+   "d_mix": 128,
+   "n_layers": 2,
+   "gate_mode": "dense",
+   "head_mode": "dense",
+   "label": "experiment_2 replica (reference arm)"
+  },
+  "ssm_diag": {
+   "family": "ssm",
+   "d": 128,
+   "d_mix": 128,
+   "n_layers": 2,
+   "gate_mode": "diag",
+   "head_mode": "dense",
+   "label": "+ lever B: diagonal gate (O(d) gate cost)"
+  },
+  "ssm_diag_lr": {
+   "family": "ssm",
+   "d": 128,
+   "d_mix": 128,
+   "n_layers": 2,
+   "gate_mode": "diag",
+   "head_mode": "lowrank",
+   "head_rank": 32,
+   "label": "+ levers B+C: diagonal gate + low-rank head r=32 (LNS-1 candidate)"
+  },
+  "gru64": {
+   "family": "gru",
+   "d": 64,
+   "label": "conventional GRU baseline, micro size (WU4 winner family)"
+  },
+  "gru128": {
+   "family": "gru",
+   "d": 128,
+   "label": "conventional GRU baseline, param-matched to SSM family"
+  },
+  "ssm_dense_lr16": {
+   "family": "ssm",
+   "d": 128,
+   "d_mix": 128,
+   "n_layers": 2,
+   "gate_mode": "dense",
+   "head_mode": "lowrank",
+   "head_rank": 16,
+   "label": "clean control: dense gate + low-rank head r=16 (1.67x head MAC cut)"
+  },
+  "ssm_dense_d96": {
+   "family": "ssm",
+   "d": 96,
+   "d_mix": 96,
+   "n_layers": 2,
+   "gate_mode": "dense",
+   "head_mode": "dense",
+   "label": "scaling probe d=96"
+  },
+  "ssm_dense_d160": {
+   "family": "ssm",
+   "d": 160,
+   "d_mix": 160,
+   "n_layers": 2,
+   "gate_mode": "dense",
+   "head_mode": "dense",
+   "label": "scaling probe d=160"
+  },
+  "gru96": {
+   "family": "gru",
+   "d": 96,
+   "label": "scaling probe GRU d=96"
+  }
+ }
+}

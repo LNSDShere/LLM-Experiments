@@ -1,0 +1,10 @@
+{
+ "zip": "LNS1_CHECKPOINT_WU5.zip",
+ "zip_sha256_pre_record": "650f985740151bbc4a9a683806619f0f1eb94177ce5b4abd255f70b7205ebc27",
+ "manifest_entries": 111,
+ "fresh_extract_manifest_ok": true,
+ "e0_gates_from_extracted_copy": "=== 13/13 PASS ===",
+ "offline_generation_from_extracted_copy": true,
+ "note": "The zip_sha256_pre_record is the hash of the archive BEFORE this record was embedded; the final published hash is reported in the delivery message after rezip.",
+ "protocol": "manifest -> zip -> integrity test -> fresh extraction -> manifest verify -> E0 tests from extracted copy -> offline generation -> embed record -> rezip"
+}

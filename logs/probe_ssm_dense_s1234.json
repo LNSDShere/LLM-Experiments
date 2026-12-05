@@ -1,0 +1,22 @@
+{
+ "arm": "ssm_dense",
+ "seed": 1234,
+ "probe_steps": 600,
+ "probe_val_zero_shot_recall": {
+  "recall_nll_carried": 6.6964779735936055,
+  "recall_nll_reset": 6.932403644720713,
+  "recall_gain_nats": 0.2359256711271076,
+  "n_spans": 120,
+  "n_scored_bytes": 1800
+ },
+ "probe_train_tokens_per_sec": 38281.180869781194,
+ "probe_val_after_continuation_recall": {
+  "recall_nll_carried": 1.6012122162183127,
+  "recall_nll_reset": 1.6135514799753825,
+  "recall_gain_nats": 0.01233926375706984,
+  "n_spans": 120,
+  "n_scored_bytes": 1800
+ },
+ "probe_val_overall_nats_after": 1.1623408593404025,
+ "main_val_nats_after_continuation": 3.3037090491837104
+}

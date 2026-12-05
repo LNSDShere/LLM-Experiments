@@ -1,0 +1,31 @@
+=== gru96 seed 1234: 105,280 params, state 384 B, 2000 steps x 16x64 ===
+step     1  loss 5.5486 nats/B     44048 tok/s     0.0s
+step   100  loss 3.0626 nats/B     38884 tok/s     2.6s
+step   200  loss 2.7705 nats/B     37804 tok/s     5.3s
+step   300  loss 2.4135 nats/B     36793 tok/s     8.1s
+step   400  loss 2.3056 nats/B     35520 tok/s    11.0s
+step   500  loss 2.2389 nats/B     37286 tok/s    13.8s
+step   600  loss 2.2078 nats/B     39625 tok/s    16.3s
+step   700  loss 2.0591 nats/B     39740 tok/s    18.9s
+step   800  loss 2.1297 nats/B     37997 tok/s    21.6s
+step   900  loss 1.9780 nats/B     37894 tok/s    24.3s
+step  1000  loss 1.9476 nats/B     37273 tok/s    27.1s
+step  1100  loss 1.8376 nats/B     37009 tok/s    29.8s
+step  1200  loss 1.9413 nats/B     36279 tok/s    32.6s
+step  1300  loss 1.9233 nats/B     37000 tok/s    35.4s
+step  1400  loss 1.8495 nats/B     37549 tok/s    38.1s
+step  1500  loss 1.7993 nats/B     36559 tok/s    40.9s
+step  1600  loss 1.9021 nats/B     37053 tok/s    43.7s
+step  1700  loss 1.7105 nats/B     37821 tok/s    46.4s
+step  1800  loss 1.8790 nats/B     37568 tok/s    49.1s
+step  1900  loss 1.7994 nats/B     35735 tok/s    52.0s
+step  2000  loss 1.7209 nats/B     36493 tok/s    54.8s
+{
+ "val_nats": 1.8061716838626296,
+ "test_nats": 1.8150996842663514,
+ "train_tokens_per_sec": 37360.15416752388,
+ "peak_rss_mb": 74.046875,
+ "macs_per_token_inference": 79872
+}
+
+--- stderr ---

@@ -1,0 +1,28 @@
+
+>>> RUN ssm_dense_lr16 seed=1234
+<<< ssm_dense_lr16 s1234: val=1.7957 test=1.8110 (59s)
+
+>>> RUN ssm_dense_lr16 seed=5678
+<<< ssm_dense_lr16 s5678: val=1.7789 test=1.7914 (60s)
+
+>>> RUN ssm_dense_lr16 seed=9012
+<<< ssm_dense_lr16 s9012: val=1.7907 test=1.7953 (58s)
+
+=== LADDER SUMMARY (mean val nats/B) ===
+ssm_dense_lr16 val 1.7884±0.0086  test 1.7992±0.0103  params 154,496  MACs/tok 120,832  train 40,780 tok/s  RSS 85 MB
+scaling arms added
+
+>>> RUN ssm_dense_d96 seed=1234
+<<< ssm_dense_d96 s1234: val=1.8123 test=1.8275 (52s)
+
+>>> RUN ssm_dense_d160 seed=1234
+<<< ssm_dense_d160 s1234: val=1.6934 test=1.7207 (76s)
+
+>>> RUN gru96 seed=1234
+<<< gru96 s1234: val=1.8062 test=1.8151 (62s)
+
+=== LADDER SUMMARY (mean val nats/B) ===
+ssm_dense_d96 val 1.8123±0.0000  test 1.8275±0.0000  params 114,400  MACs/tok  89,088  train 45,988 tok/s  RSS 79 MB
+ssm_dense_d160 val 1.6934±0.0000  test 1.7207±0.0000  params 262,176  MACs/tok 220,160  train 31,031 tok/s  RSS 89 MB
+gru96        val 1.8062±0.0000  test 1.8151±0.0000  params 105,280  MACs/tok  79,872  train 37,360 tok/s  RSS 74 MB
+EXTRA_RUNS_DONE

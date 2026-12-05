@@ -1,0 +1,186 @@
+{
+ "budget": {
+  "steps": 2000,
+  "batch": 16,
+  "seq_len": 64,
+  "tokens_per_run": 2048000,
+  "optimizer": "adam(b1=0.9,b2=0.999,eps=1e-8), global grad-norm clip 1.0",
+  "lr": 0.001,
+  "dtype": "float32",
+  "window_state": "zero-initialized per window (protocol identical to experiment_2)",
+  "seeds": [
+   1234,
+   5678,
+   9012
+  ],
+  "eval_protocol": "batch-1 streaming, state carried, reset at b'\\n\\n' (identical to experiment_2)"
+ },
+ "selection_rule": "Rank arms by MEAN VAL nats/byte over 3 seeds (selection on val only; test reported for transparency). Tie band = max(2 x pooled seed std, 0.02 nats/B). A lever (diag gate / lowrank head) is RETAINED only if its arm's mean val is within the tie band of the no-lever reference AND its MAC cut is >= 1.25x. LNS-1 = best arm under this rule; if the full-lever arm fails parity, the fallback is declared honestly.",
+ "arms": {
+  "ssm_diag_lr": {
+   "label": "+ levers B+C: diagonal gate + low-rank head r=32 (LNS-1 candidate)",
+   "params": 128128,
+   "state_bytes": 1024,
+   "macs_per_token_inference": 94464,
+   "traffic_bytes_per_token": 384000,
+   "n_seeds": 3,
+   "seeds": [
+    1234,
+    5678,
+    9012
+   ],
+   "val_nats_mean": 1.8794934809863684,
+   "val_nats_std": 0.005361840501972396,
+   "test_nats_mean": 1.87834555727645,
+   "test_nats_std": 0.0011195037519702293,
+   "train_tokens_per_sec_mean": 44507.42949666595,
+   "peak_rss_mb_max": 85.8671875
+  },
+  "ssm_dense_lr16": {
+   "label": "clean control: dense gate + low-rank head r=16 (1.67x head MAC cut)",
+   "params": 154496,
+   "state_bytes": 1024,
+   "macs_per_token_inference": 120832,
+   "traffic_bytes_per_token": 489472,
+   "n_seeds": 3,
+   "seeds": [
+    1234,
+    5678,
+    9012
+   ],
+   "val_nats_mean": 1.7884382017598504,
+   "val_nats_std": 0.008632067306916288,
+   "test_nats_mean": 1.7992255235368673,
+   "test_nats_std": 0.010341326805379985,
+   "train_tokens_per_sec_mean": 40780.468641759675,
+   "peak_rss_mb_max": 85.05078125
+  },
+  "gru128": {
+   "label": "conventional GRU baseline, param-matched to SSM family",
+   "params": 164864,
+   "state_bytes": 512,
+   "macs_per_token_inference": 131072,
+   "traffic_bytes_per_token": 529920,
+   "n_seeds": 3,
+   "seeds": [
+    1234,
+    5678,
+    9012
+   ],
+   "val_nats_mean": 1.732923375998213,
+   "val_nats_std": 0.007595492674459567,
+   "test_nats_mean": 1.7520194379708716,
+   "test_nats_std": 0.008863020174685023,
+   "train_tokens_per_sec_mean": 31043.394629428047,
+   "peak_rss_mb_max": 80.03515625
+  },
+  "gru64": {
+   "label": "conventional GRU baseline, micro size (WU4 winner family)",
+   "params": 57984,
+   "state_bytes": 256,
+   "macs_per_token_inference": 40960,
+   "traffic_bytes_per_token": 167168,
+   "n_seeds": 3,
+   "seeds": [
+    1234,
+    5678,
+    9012
+   ],
+   "val_nats_mean": 1.9385580883842044,
+   "val_nats_std": 0.016983859667346203,
+   "test_nats_mean": 1.9315825378270066,
+   "test_nats_std": 0.018161768615748287,
+   "train_tokens_per_sec_mean": 48025.17166785539,
+   "peak_rss_mb_max": 72.421875
+  },
+  "ssm_diag": {
+   "label": "+ lever B: diagonal gate (O(d) gate cost)",
+   "params": 148608,
+   "state_bytes": 1024,
+   "macs_per_token_inference": 114944,
+   "traffic_bytes_per_token": 465920,
+   "n_seeds": 3,
+   "seeds": [
+    1234,
+    5678,
+    9012
+   ],
+   "val_nats_mean": 1.8626840278909294,
+   "val_nats_std": 0.0068632891194064845,
+   "test_nats_mean": 1.8668905969992684,
+   "test_nats_std": 0.00683141755290116,
+   "train_tokens_per_sec_mean": 41708.431267905115,
+   "peak_rss_mb_max": 84.796875
+  },
+  "gru96": {
+   "label": "scaling probe GRU d=96",
+   "params": 105280,
+   "state_bytes": 384,
+   "macs_per_token_inference": 79872,
+   "traffic_bytes_per_token": 323968,
+   "n_seeds": 1,
+   "seeds": [
+    1234
+   ],
+   "val_nats_mean": 1.8061716838626296,
+   "val_nats_std": 0.0,
+   "test_nats_mean": 1.8150996842663514,
+   "test_nats_std": 0.0,
+   "train_tokens_per_sec_mean": 37360.15416752388,
+   "peak_rss_mb_max": 74.046875
+  },
+  "ssm_dense_d96": {
+   "label": "scaling probe d=96",
+   "params": 114400,
+   "state_bytes": 768,
+   "macs_per_token_inference": 89088,
+   "traffic_bytes_per_token": 361216,
+   "n_seeds": 1,
+   "seeds": [
+    1234
+   ],
+   "val_nats_mean": 1.812299122910247,
+   "val_nats_std": 0.0,
+   "test_nats_mean": 1.8274878409603905,
+   "test_nats_std": 0.0,
+   "train_tokens_per_sec_mean": 45988.43244525425,
+   "peak_rss_mb_max": 79.17578125
+  },
+  "ssm_dense_d160": {
+   "label": "scaling probe d=160",
+   "params": 262176,
+   "state_bytes": 1280,
+   "macs_per_token_inference": 220160,
+   "traffic_bytes_per_token": 888064,
+   "n_seeds": 1,
+   "seeds": [
+    1234
+   ],
+   "val_nats_mean": 1.6934432205969718,
+   "val_nats_std": 0.0,
+   "test_nats_mean": 1.7207427102268607,
+   "test_nats_std": 0.0,
+   "train_tokens_per_sec_mean": 31031.401365708516,
+   "peak_rss_mb_max": 89.046875
+  },
+  "ssm_dense": {
+   "label": "experiment_2 replica (reference arm)",
+   "params": 181120,
+   "state_bytes": 1024,
+   "macs_per_token_inference": 147456,
+   "traffic_bytes_per_token": 595968,
+   "n_seeds": 3,
+   "seeds": [
+    1234,
+    5678,
+    9012
+   ],
+   "val_nats_mean": 1.730422734301322,
+   "val_nats_std": 0.013692518203702549,
+   "test_nats_mean": 1.752351365643833,
+   "test_nats_std": 0.014971972231083897,
+   "train_tokens_per_sec_mean": 38013.23149947672,
+   "peak_rss_mb_max": 85.359375
+  }
+ }
+}

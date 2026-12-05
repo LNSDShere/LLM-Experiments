@@ -1,0 +1,42 @@
+{
+ "ssm_dense": {
+  "arm": "ssm_dense",
+  "seed": 1234,
+  "params": 181120,
+  "state_bytes": 1024,
+  "weight_bytes_fp32": 724480,
+  "macs_per_token_inference": 147456,
+  "traffic_bytes_per_token_analytic": 595968,
+  "train_tokens_per_sec_clean": 38492.4632034568,
+  "generate_tokens_per_sec_batch1": 24468.353581168783,
+  "decay_stats_on_val": {
+   "a_min": 6.015358735567133e-07,
+   "a_max": 0.9999994039535522,
+   "a_mean": 0.39115897958981805,
+   "frac_gt_0p99": 0.019767284393310547,
+   "frac_gt_0p999": 0.005130290985107422
+  }
+ },
+ "gru128": {
+  "arm": "gru128",
+  "seed": 1234,
+  "params": 164864,
+  "state_bytes": 512,
+  "weight_bytes_fp32": 659456,
+  "macs_per_token_inference": 131072,
+  "traffic_bytes_per_token_analytic": 529920,
+  "train_tokens_per_sec_clean": 30744.365746063348,
+  "generate_tokens_per_sec_batch1": 9781.37848206061
+ },
+ "gru64": {
+  "arm": "gru64",
+  "seed": 1234,
+  "params": 57984,
+  "state_bytes": 256,
+  "weight_bytes_fp32": 231936,
+  "macs_per_token_inference": 40960,
+  "traffic_bytes_per_token_analytic": 167168,
+  "train_tokens_per_sec_clean": 44637.14217848684,
+  "generate_tokens_per_sec_batch1": 34239.91510030817
+ }
+}

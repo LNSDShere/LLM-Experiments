@@ -1,0 +1,12 @@
+{
+ "metric": "nats/byte, held-out, counts from train split only",
+ "backoff": "bigram->unigram (unseen history); trigram->bigram (-0.5)",
+ "val_uniform_nats": 5.545177444479562,
+ "val_unigram_nats": 3.2451426701408335,
+ "val_bigram_nats": 2.4011515397913317,
+ "val_trigram_nats": 0.5021394202101396,
+ "test_uniform_nats": 5.545177444479562,
+ "test_unigram_nats": 3.344147698228634,
+ "test_bigram_nats": 2.3745936623229653,
+ "test_trigram_nats": 0.5017188326917202
+}
